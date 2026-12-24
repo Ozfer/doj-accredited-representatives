@@ -700,6 +700,7 @@ function disciplineCard(rows) {
   const box = el("div", "note danger");
   box.append(el("p", "dtitle", t("disc_hit_title", { n: fmtNum(rows.length) })));
   box.append(el("p", null, t("disc_hit_lede")));
+  box.append(el("p", null, t("disc_hit_how")));
 
   const ul = el("ul", "dlist");
   rows.slice(0, 12).forEach(d => {

@@ -45,11 +45,12 @@
   "nf_b3": "Si se ni youn ni lòt, yo pa gen dwa legalman pran lajan nan men ou pou konsèy oswa papye imigrasyon.",
   "nf_org": "Pa gen okenn òganizasyon rekonèt ki koresponn. Eseye ak mwens mo, oswa chèche pa vil oswa eta.",
   "disc_hit_title": "Avètisman: non sa a parèt sou lis disiplinè Depatman Jistis la ({n})",
-  "disc_hit_lede": "Moun sa yo sispann, retire lisans yo oswa entèdi yo travay nan zafè imigrasyon. Tcheke byen si se menm moun nan — non yo konn repete.",
+  "disc_hit_lede": "Depatman Jistis la entèdi pratisyen sa yo travay nan zafè imigrasyon. Yo chak te sispann, retire lisans yo oswa mete deyò apre yon ka disiplinè, souvan apre bawo eta a te pini yo.",
+  "disc_hit_how": "Lis sa a gen ni avoka ni reprezantan akredite, kidonk yon avoka ka parèt isit la epi toujou gen yon lisans eta ki valab. Toutotan yo sou lis la, yo pa gen dwa reprezante w nan zafè imigrasyon.",
   "disc_effective": "an vigè depi {date}",
   "disc_reinstated": "repran apre sa {date}",
   "disc_also": "parèt tou kòm {name}",
-  "disc_hit_foot": "Se non sèlman nou konpare. Konfime sou lis ofisyèl EOIR anba a anvan ou aji.",
+  "disc_hit_foot": "Se sèlman non ki konpare, epi non yo repete. Verifye ak lis ofisyèl EOIR anba a anvan ou aji.",
   "h2_guidance": "Sa paj sa a di ou ak sa li pa di ou",
   "guidance": [
     {

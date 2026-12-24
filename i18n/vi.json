@@ -45,11 +45,12 @@
   "nf_b3": "Nếu không thuộc cả hai trường hợp, họ không được phép thu tiền của bạn cho việc tư vấn hay làm hồ sơ di trú.",
   "nf_org": "Không có tổ chức được công nhận nào khớp. Hãy dùng ít từ hơn, hoặc tìm theo thành phố hay tiểu bang.",
   "disc_hit_title": "Cảnh báo: tên này có trong danh sách kỷ luật của Bộ Tư pháp ({n})",
-  "disc_hit_lede": "Những người này đã bị đình chỉ, tước giấy phép hoặc bị cấm hành nghề di trú. Hãy kiểm tra kỹ xem có đúng cùng một người không — tên có thể trùng nhau.",
+  "disc_hit_lede": "Bộ Tư pháp đã cấm những người này hành nghề di trú. Mỗi người đã bị đình chỉ, tước giấy phép hoặc trục xuất sau một vụ kỷ luật, thường là sau khi bị đoàn luật sư tiểu bang kỷ luật.",
+  "disc_hit_how": "Danh sách này gồm cả luật sư lẫn đại diện được công nhận, nên một luật sư có thể có tên ở đây mà vẫn còn giấy phép hành nghề hợp lệ của tiểu bang. Khi còn trong danh sách, họ không được đại diện cho quý vị trong việc di trú.",
   "disc_effective": "có hiệu lực từ {date}",
   "disc_reinstated": "sau đó được phục hồi ngày {date}",
   "disc_also": "cũng được ghi là {name}",
-  "disc_hit_foot": "Chỉ đối chiếu theo tên. Hãy xác nhận với danh sách chính thức của EOIR ở bên dưới trước khi hành động.",
+  "disc_hit_foot": "Chỉ đối chiếu theo tên, và tên thì trùng lặp. Hãy kiểm tra lại với danh sách chính thức của EOIR ở bên dưới trước khi hành động.",
   "h2_guidance": "Trang này cho bạn biết gì và không cho biết gì",
   "guidance": [
     {

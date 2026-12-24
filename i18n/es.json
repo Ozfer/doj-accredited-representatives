@@ -45,11 +45,12 @@
   "nf_b3": "Si no es ninguna de las dos cosas, no puede cobrarle legalmente por asesoría ni por trámites de inmigración.",
   "nf_org": "Ninguna organización reconocida coincide. Use menos palabras, o busque por ciudad o estado.",
   "disc_hit_title": "Advertencia: este nombre aparece en la lista disciplinaria del Departamento de Justicia ({n})",
-  "disc_hit_lede": "Estos profesionales han sido suspendidos, inhabilitados o excluidos de ejercer en materia de inmigración. Verifique con cuidado si se trata de la misma persona: los nombres se repiten.",
+  "disc_hit_lede": "El Departamento de Justicia ha prohibido a estos profesionales ejercer en materia de inmigración. Cada uno fue suspendido, inhabilitado o expulsado tras un caso disciplinario, a menudo después de una sanción del colegio de abogados de su estado.",
+  "disc_hit_how": "Esta lista incluye tanto a abogados como a representantes acreditados, así que un abogado puede aparecer aquí y conservar una licencia estatal válida. Mientras esté en la lista, no puede representarle en asuntos de inmigración.",
   "disc_effective": "vigente desde {date}",
   "disc_reinstated": "readmitido después el {date}",
   "disc_also": "también aparece como {name}",
-  "disc_hit_foot": "La coincidencia es solo por nombre. Confirme en las listas oficiales de EOIR enlazadas abajo antes de actuar.",
+  "disc_hit_foot": "La coincidencia es solo por nombre, y los nombres se repiten. Confirme en las listas oficiales de EOIR enlazadas abajo antes de actuar.",
   "h2_guidance": "Lo que esto le dice y lo que no",
   "guidance": [
     {
