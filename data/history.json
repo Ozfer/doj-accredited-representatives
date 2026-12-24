@@ -1,0 +1,20 @@
+[
+ {
+  "report_date": "2026-12-13",
+  "previous_report_date": null,
+  "last_checked": "2026-12-24T10:03:01+00:00",
+  "representative_count": 2629,
+  "organization_count": 954,
+  "representatives": {
+   "added": [],
+   "removed": [],
+   "changed": []
+  },
+  "organizations": {
+   "added": [],
+   "removed": [],
+   "changed": []
+  },
+  "note": "Baseline import; change tracking starts from here."
+ }
+]

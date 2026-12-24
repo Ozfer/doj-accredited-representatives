@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accredited representative lookup</title>
+<meta name="description" content="Search the DOJ EOIR roster of recognized organizations and accredited representatives by name. An unofficial, searchable mirror of a government PDF.">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f6f7f9; --card:#fff; --ink:#15181d; --soft:#5a6473; --line:#dde2ea;
+  --accent:#1b4d8f; --accent-ink:#fff; --ok:#0c6b3d; --ok-bg:#e4f3ea;
+  --warn:#8a5700; --warn-bg:#fdf1dc; --none:#8a2a2a; --none-bg:#fbe9e9;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme=light]){
+    color-scheme: dark;
+    --bg:#10141a; --card:#171d26; --ink:#e8edf5; --soft:#9aa7ba; --line:#2a3340;
+    --accent:#6aa3e8; --accent-ink:#0b1016; --ok:#6ddc9b; --ok-bg:#10301f;
+    --warn:#f0c070; --warn-bg:#33270f; --none:#f08a8a; --none-bg:#331616;
+    --shadow:none;
+  }
+}
+:root[data-theme=dark]{
+  color-scheme: dark;
+  --bg:#10141a; --card:#171d26; --ink:#e8edf5; --soft:#9aa7ba; --line:#2a3340;
+  --accent:#6aa3e8; --accent-ink:#0b1016; --ok:#6ddc9b; --ok-bg:#10301f;
+  --warn:#f0c070; --warn-bg:#33270f; --none:#f08a8a; --none-bg:#331616;
+  --shadow:none;
+}
+*{box-sizing:border-box;min-width:0}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px 64px}
+h1{font-size:clamp(25px,5vw,34px);line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}
+h2{font-size:19px;margin:36px 0 10px;letter-spacing:-.01em}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+header{padding:32px 0 8px}
+.lede{color:var(--soft);margin:0 0 4px;max-width:60ch}
+.stamp{font-size:14px;color:var(--soft);margin:14px 0 0}
+.stamp b{color:var(--ink);font-weight:600}
+
+form{position:sticky;top:0;z-index:5;background:var(--bg);padding:16px 0 10px;margin-top:10px}
+.field{display:flex;gap:8px}
+input[type=search]{
+  flex:1;font:inherit;font-size:17px;padding:13px 14px;border-radius:10px;
+  border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-width:0;
+}
+input[type=search]:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:transparent}
+.modes{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.modes button{
+  font:inherit;font-size:14px;padding:7px 13px;border-radius:999px;cursor:pointer;
+  border:1.5px solid var(--line);background:var(--card);color:var(--soft);
+}
+.modes button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.modes button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+#status{font-size:14px;color:var(--soft);margin:4px 0 0;min-height:21px}
+ul.results{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+li.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 15px;box-shadow:var(--shadow)}
+.name{font-size:17px;font-weight:650;letter-spacing:-.01em;margin:0 0 3px}
+.org{color:var(--soft);font-size:15px;margin:0 0 10px}
+.org a{color:inherit}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 2px}
+.tag{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.tag.flat{background:var(--bg);color:var(--soft);border:1px solid var(--line)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:11px 0 0;font-size:14.5px}
+dt{color:var(--soft)}
+dd{margin:0}
+.addr{font-size:14.5px;color:var(--soft);margin:9px 0 0;padding-top:9px;border-top:1px solid var(--line)}
+.addr div+div{margin-top:5px}
+
+.note{border-radius:12px;padding:14px 15px;margin:14px 0 0;font-size:15px}
+.note.none{background:var(--none-bg);color:var(--none);border:1px solid currentColor}
+.note.none b{color:inherit}
+.note.info{background:var(--card);border:1px solid var(--line);color:var(--soft)}
+.note p:last-child{margin-bottom:0}
+.note ul{margin:8px 0 0;padding-left:20px}
+.note li{margin:3px 0}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 15px;margin:10px 0}
+summary{cursor:pointer;padding:13px 0;font-weight:600;font-size:15.5px}
+summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+details>:last-child{margin-bottom:14px}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer p{margin:0 0 9px}
+code{font-size:13px;background:var(--bg);padding:1px 5px;border-radius:5px;border:1px solid var(--line)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:420px){ dl{grid-template-columns:1fr;gap:1px} dt{margin-top:7px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Is this person allowed to help with my immigration case?</h1>
+  <p class="lede">Search the Justice Department's roster of DOJ-accredited representatives and the nonprofit organizations they work for.</p>
+  <p class="stamp" id="stamp">Loading the roster…</p>
+</header>
+
+<form role="search" onsubmit="return false">
+  <div class="field">
+    <label class="sr" for="q">Search by name</label>
+    <input id="q" type="search" placeholder="Last name, first name — or an organization"
+           autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  </div>
+  <div class="modes" role="group" aria-label="What to search">
+    <button type="button" data-mode="people" aria-pressed="true">People</button>
+    <button type="button" data-mode="orgs" aria-pressed="false">Organizations</button>
+  </div>
+</form>
+
+<p id="status" role="status"></p>
+<ul class="results" id="results"></ul>
+<div id="empty"></div>
+
+<h2>What this does and does not tell you</h2>
+
+<details>
+  <summary>Being on this list is not the same as being a lawyer</summary>
+  <p>A DOJ-accredited representative is a non-attorney authorized to represent people in immigration matters, but only through the specific recognized nonprofit organization named beside them. They cannot take your case privately or at a different organization.</p>
+  <p><b>Partial accreditation (DHS only)</b> means they may appear before USCIS and other Department of Homeland Security agencies, but <b>not</b> in immigration court or before the Board of Immigration Appeals. <b>Full accreditation</b> covers both.</p>
+</details>
+
+<details>
+  <summary>A name that is not here is not automatically a fraud</summary>
+  <p>Licensed attorneys are <b>not</b> on this roster. They are authorized separately, and you verify them through the state bar where they are admitted.</p>
+  <p>Nobody else may charge you to prepare or advise on an immigration case. A <i>notario público</i>, immigration consultant, document preparer, travel agent or accountant has no authority in US immigration law, whatever the sign on the door says.</p>
+</details>
+
+<details>
+  <summary>Check that they actually filed as your representative</summary>
+  <p>Accreditation alone does not put someone on your case. They become your representative only when they file <b>Form G-28</b> with USCIS, or <b>Form EOIR-28</b> with the immigration court. Ask for a copy of the filed form.</p>
+</details>
+
+<details>
+  <summary>Where to report a problem</summary>
+  <ul>
+    <li>EOIR fraud program: <a href="mailto:EOIR.Fraud.Program@usdoj.gov">EOIR.Fraud.Program@usdoj.gov</a></li>
+    <li>Federal Trade Commission: <a href="https://reportfraud.ftc.gov/">reportfraud.ftc.gov</a></li>
+    <li>Your state's consumer protection office or attorney general</li>
+  </ul>
+  <p>To find free or low-cost nonprofit help near you, use the <a href="https://www.immigrationadvocates.org/legaldirectory/">National Immigration Legal Services Directory</a>.</p>
+</details>
+
+<h2 id="changes-heading">Recent changes to the roster</h2>
+<div id="changes"><p class="stamp">Loading…</p></div>
+
+<footer>
+  <p><b>This is an unofficial mirror.</b> The authoritative source is the Department of Justice, which publishes this roster only as PDFs on its <a href="https://www.justice.gov/eoir/recognition-accreditation-roster-reports">Recognition &amp; Accreditation Roster Reports</a> page. If anything here disagrees with those PDFs, the PDFs are correct. This site is not affiliated with or endorsed by the Department of Justice.</p>
+  <p>This site exists because the official roster is a 218-page PDF whose own instructions are to press Ctrl+F. It re-reads the DOJ pages automatically and records every addition, removal and change, so you can see not only who is accredited today but who stopped being accredited.</p>
+  <p id="sources"></p>
+  <p>Open data and code: <a id="repo" href="#">source repository</a> · <a href="data/representatives.csv">representatives.csv</a> · <a href="data/organizations.csv">organizations.csv</a> · <a href="data/representatives.json">JSON</a> · <a href="CHANGELOG.md">changelog</a></p>
+</footer>
+
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const el = (t, cls, text) => { const n = document.createElement(t); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const MAX = 40;
+
+let REPS = [], ORGS = [], ORG_BY_NAME = new Map(), MODE = "people";
+
+const fold = s => (s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+function fmtDate(iso) {
+  if (!iso) return "—";
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y) return "—";
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(undefined,
+    { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+}
+
+function expiryState(iso) {
+  if (!iso) return "unknown";
+  const today = new Date().toISOString().slice(0, 10);
+  return iso < today ? "past" : "future";
+}
+
+async function load() {
+  try {
+    const [meta, reps, orgs] = await Promise.all([
+      fetch("data/meta.json").then(r => r.json()),
+      fetch("data/representatives.json").then(r => r.json()),
+      fetch("data/organizations.json").then(r => r.json()),
+    ]);
+    REPS = reps.map(r => ({ ...r, _n: fold(r.name), _o: fold(r.organization) }));
+    ORGS = orgs.map(o => ({ ...o, _n: fold(o.name), _c: fold((o.city || "") + " " + (o.state || "")) }));
+    ORG_BY_NAME = new Map(orgs.map(o => [o.name, o]));
+
+    $("#stamp").innerHTML =
+      `<b>${reps.length.toLocaleString()}</b> accredited representatives at ` +
+      `<b>${orgs.length.toLocaleString()}</b> recognized organizations. ` +
+      `Roster published by DOJ on <b>${fmtDate(meta.report_date)}</b>; ` +
+      `this mirror last checked ${fmtDate((meta.fetched_at || "").slice(0, 10))}.`;
+
+    $("#sources").innerHTML = "Built from the DOJ PDFs: " +
+      Object.entries(meta.source_pdfs || {})
+        .map(([k, v]) => `<a href="${v}">${k.replace(/_/g, " ")}</a>`).join(" · ");
+
+    $("#q").focus();
+    render();
+    loadChanges();
+  } catch (err) {
+    $("#stamp").textContent = "Could not load the roster data. Try reloading the page.";
+    console.error(err);
+  }
+}
+
+function search(q) {
+  const needle = fold(q.trim());
+  if (!needle) return [];
+  const terms = needle.split(/\s+/);
+  const pool = MODE === "people" ? REPS : ORGS;
+  const hay = MODE === "people"
+    ? (x => x._n + " " + x._o)
+    : (x => x._n + " " + x._c);
+  const hits = pool.filter(x => { const h = hay(x); return terms.every(t => h.includes(t)); });
+  // Whole-word matches at the start of the name first; it is a name lookup.
+  hits.sort((a, b) => {
+    const ai = a._n.startsWith(terms[0]) ? 0 : 1, bi = b._n.startsWith(terms[0]) ? 0 : 1;
+    return ai - bi || a._n.localeCompare(b._n);
+  });
+  return hits;
+}
+
+function personCard(r) {
+  const li = el("li", "card");
+  li.append(el("p", "name", r.name));
+
+  const org = el("p", "org");
+  org.append(document.createTextNode("through "));
+  const strong = el("strong", null, r.organization || "an unnamed organization");
+  org.append(strong);
+  li.append(org);
+
+  const tags = el("div", "tags");
+  const active = (r.status || "").toLowerCase() === "active";
+  tags.append(el("span", "tag " + (active ? "ok" : "warn"), active ? "Active" : (r.status || "Status not stated")));
+  tags.append(el("span", "tag flat",
+    r.scope === "full" ? "Full — DHS and immigration court" : "Partial — DHS only"));
+  if (r.accreditation_pending_renewal) tags.append(el("span", "tag warn", "Renewal pending"));
+  if (expiryState(r.accreditation_expires) === "past" && !r.accreditation_pending_renewal)
+    tags.append(el("span", "tag warn", "Expiry date has passed"));
+  li.append(tags);
+
+  const dl = el("dl");
+  const row = (k, v) => { dl.append(el("dt", null, k), el("dd", null, v)); };
+  row("Accreditation expires", fmtDate(r.accreditation_expires));
+  row("Organization recognized", fmtDate(r.organization_recognized));
+  row("Organization status", r.organization_status || "—");
+  li.append(dl);
+
+  const o = ORG_BY_NAME.get(r.organization);
+  if (o && o.offices && o.offices.length) {
+    const box = el("div", "addr");
+    const head = o.offices[0];
+    box.append(el("div", null,
+      [head.street, [head.city, head.state].filter(Boolean).join(", "), head.zip]
+        .filter(Boolean).join(" · ")));
+    if (head.phone) box.append(el("div", null, head.phone));
+    if (o.offices.length > 1)
+      box.append(el("div", null, `and ${o.offices.length - 1} other office${o.offices.length > 2 ? "s" : ""}`));
+    li.append(box);
+  }
+  return li;
+}
+
+function orgCard(o) {
+  const li = el("li", "card");
+  li.append(el("p", "name", o.name));
+  const where = [o.city, o.state].filter(Boolean).join(", ");
+  li.append(el("p", "org", where || "Location not listed"));
+
+  const tags = el("div", "tags");
+  const active = (o.status || "").toLowerCase() === "active";
+  tags.append(el("span", "tag " + (active ? "ok" : "warn"), active ? "Recognized" : (o.status || "Status not stated")));
+  tags.append(el("span", "tag flat",
+    `${o.representative_count} accredited representative${o.representative_count === 1 ? "" : "s"}`));
+  if (o.pending_renewal) tags.append(el("span", "tag warn", "Renewal pending"));
+  li.append(tags);
+
+  const dl = el("dl");
+  dl.append(el("dt", null, "Recognized"), el("dd", null, fmtDate(o.recognized)));
+  dl.append(el("dt", null, "Recognition expires"), el("dd", null, fmtDate(o.expires)));
+  li.append(dl);
+
+  if (o.offices && o.offices.length) {
+    const box = el("div", "addr");
+    o.offices.slice(0, 4).forEach(off => {
+      const d = el("div", null,
+        [off.office, off.street, [off.city, off.state].filter(Boolean).join(", "), off.phone]
+          .filter(Boolean).join(" · "));
+      box.append(d);
+    });
+    if (o.offices.length > 4) box.append(el("div", null, `and ${o.offices.length - 4} more`));
+    li.append(box);
+  }
+  return li;
+}
+
+function notFound(q) {
+  const box = el("div", "note none");
+  box.innerHTML =
+    `<p><b>No one matching “${q.replace(/[<>&]/g, "")}” is on the roster.</b></p>` +
+    `<p>That is worth taking seriously, but it does not settle the question on its own:</p>` +
+    `<ul>` +
+    `<li>Try the surname alone, or a different spelling. The roster lists people as <i>Surname, First</i>.</li>` +
+    `<li>If they say they are an <b>attorney</b>, they would not be on this list — check the bar association of the state where they practice.</li>` +
+    `<li>If they are neither, they may not legally charge you for immigration advice or paperwork.</li>` +
+    `</ul>`;
+  return box;
+}
+
+function render() {
+  const q = $("#q").value;
+  const results = $("#results");
+  results.textContent = "";
+  $("#empty").textContent = "";
+
+  if (!q.trim()) {
+    $("#status").textContent = "";
+    const hint = el("div", "note info");
+    hint.innerHTML = MODE === "people"
+      ? "<p>Type a name to check it against the roster. Searching by surname alone usually works best.</p>"
+      : "<p>Type an organization's name, a city or a state.</p>";
+    $("#empty").append(hint);
+    return;
+  }
+
+  const hits = search(q);
+  if (!hits.length) {
+    $("#status").textContent = "No matches.";
+    $("#empty").append(MODE === "people" ? notFound(q) : (() => {
+      const b = el("div", "note none");
+      b.innerHTML = "<p><b>No recognized organization matches that.</b> Try fewer words, or search by city or state.</p>";
+      return b;
+    })());
+    return;
+  }
+
+  $("#status").textContent = hits.length > MAX
+    ? `${hits.length.toLocaleString()} matches — showing the first ${MAX}. Narrow your search to see the rest.`
+    : `${hits.length} match${hits.length === 1 ? "" : "es"}.`;
+
+  const frag = document.createDocumentFragment();
+  hits.slice(0, MAX).forEach(x => frag.append(MODE === "people" ? personCard(x) : orgCard(x)));
+  results.append(frag);
+}
+
+async function loadChanges() {
+  const box = $("#changes");
+  try {
+    const h = await fetch("data/history.json").then(r => r.json());
+    box.textContent = "";
+    const recent = h.slice(0, 3);
+    if (!recent.length) { box.append(el("p", "stamp", "No changes recorded yet.")); return; }
+    recent.forEach(entry => {
+      const d = el("details");
+      const r = entry.representatives || { added: [], removed: [], changed: [] };
+      const o = entry.organizations || { added: [], removed: [], changed: [] };
+      const bits = [];
+      if (r.removed.length) bits.push(`${r.removed.length} removed`);
+      if (r.added.length) bits.push(`${r.added.length} added`);
+      if (r.changed.length) bits.push(`${r.changed.length} changed`);
+      if (o.removed.length) bits.push(`${o.removed.length} organizations removed`);
+      const sum = el("summary", null,
+        `${fmtDate(entry.report_date)} — ${bits.length ? bits.join(", ") : (entry.note || "no changes")}`);
+      d.append(sum);
+      const list = (title, items, fmt) => {
+        if (!items.length) return;
+        d.append(el("p", null, title));
+        const ul = el("ul");
+        items.slice(0, 25).forEach(i => ul.append(el("li", null, fmt(i))));
+        if (items.length > 25) ul.append(el("li", null, `…and ${items.length - 25} more`));
+        d.append(ul);
+      };
+      list("No longer on the roster:", r.removed, i => `${i.name} — ${i.organization}`);
+      list("Newly accredited:", r.added, i => `${i.name} — ${i.organization}`);
+      list("Organizations removed:", o.removed, i => i.name);
+      box.append(d);
+    });
+    const more = el("p", "stamp");
+    more.innerHTML = `Full history in the <a href="CHANGELOG.md">changelog</a>.`;
+    box.append(more);
+  } catch {
+    box.textContent = "";
+    box.append(el("p", "stamp", "Change history is not available yet."));
+  }
+}
+
+$("#q").addEventListener("input", render);
+document.querySelectorAll(".modes button").forEach(b => {
+  b.addEventListener("click", () => {
+    MODE = b.dataset.mode;
+    document.querySelectorAll(".modes button").forEach(x =>
+      x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  });
+});
+
+// Point the footer link at whichever repo is serving this page.
+(() => {
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/);
+  const seg = location.pathname.split("/").filter(Boolean)[0];
+  $("#repo").href = m && seg ? `https://github.com/${m[1]}/${seg}` : "https://github.com";
+})();
+
+load();
+</script>
+</body>
+</html>

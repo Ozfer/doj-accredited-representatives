@@ -1,0 +1,19 @@
+{
+  "report_date": "2026-12-13",
+  "fetched_at": "2026-12-24T10:08:12+00:00",
+  "representative_count": 2629,
+  "organization_count": 954,
+  "representative_count_stated_by_doj": 2629,
+  "organization_count_stated_by_doj": 949,
+  "source_page": "https://www.justice.gov/eoir/recognition-accreditation-roster-reports",
+  "source_pdfs": {
+    "organizations": "https://www.justice.gov/media/1193706/dl?inline",
+    "representatives": "https://www.justice.gov/media/1193716/dl?inline",
+    "by_state": "https://www.justice.gov/eoir/media/1398081/dl?inline"
+  },
+  "pdf_sha256": {
+    "organizations": "a70d75c67dfd0cbbb295a0ee333e9de7e6e88f0874d1d4a515966f91c188c326",
+    "representatives": "49e28b9e3c2a775e753323740e8b79db57858398fd22ebf12be54523bc81068c",
+    "by_state": "44cc249a7cbc26b6efcdd5ddcca5defdc81b4f60d1a63aeaa6eed46edeec69b4"
+  }
+}
