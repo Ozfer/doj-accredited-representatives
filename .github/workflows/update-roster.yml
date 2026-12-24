@@ -52,6 +52,10 @@ jobs:
       - name: Sanity-check the parse
         run: python scripts/sanity_check.py
 
+      - name: Stamp the cache-busting build token
+        # After the data is written, so the token covers what actually shipped.
+        run: python scripts/stamp_build.py
+
       - name: Record what changed
         run: python scripts/diff_roster.py
 
@@ -70,7 +74,7 @@ jobs:
             data/representatives.json data/organizations.json \
             data/representatives.csv data/organizations.csv \
             data/disciplined.json \
-            data/history.json CHANGELOG.md)
+            data/history.json CHANGELOG.md index.html)
 
           report=$(python -c "import json;print(json.load(open('data/meta.json'))['report_date'])")
           if [ -n "$substantive" ]; then

@@ -255,6 +255,16 @@ const $ = s => document.querySelector(s);
 const el = (t, cls, text) => { const n = document.createElement(t); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const MAX = 40;
 
+// GitHub Pages serves everything with max-age=600 and no way to set headers,
+// so a returning reader can hold a stale copy of the text or the data for ten
+// minutes -- and worse, can pair fresh HTML with cached JSON, which is how new
+// wording appears to not deploy at all. Every fetch carries this token, which
+// scripts/stamp_build.py derives from a hash of the content itself: unchanged
+// content keeps the token and the cache, changed content invalidates both the
+// moment the new page is in hand.
+const BUILD = "875d45b99d";
+const v = u => u + (u.includes("?") ? "&" : "?") + "v=" + BUILD;
+
 // Languages offered, in the order they appear in the picker. The label is in
 // the language itself: someone who cannot read the current page still has to
 // be able to find their own.
@@ -324,7 +334,7 @@ function pickLang() {
 async function setLang(code, remember = true) {
   let dict;
   try {
-    dict = await fetch(`i18n/${code}.json`).then(r => { if (!r.ok) throw 0; return r.json(); });
+    dict = await fetch(v(`i18n/${code}.json`)).then(r => { if (!r.ok) throw 0; return r.json(); });
   } catch {
     if (code === "en") return;
     return setLang("en", false);   // fall back rather than show a broken page
@@ -467,7 +477,7 @@ async function renderJurisdictions() {
   const sel = $("#jur");
   if (!JUR) {
     try {
-      JUR = (await (await fetch("data/attorney_lookups.json")).json()).jurisdictions;
+      JUR = (await (await fetch(v("data/attorney_lookups.json"))).json()).jurisdictions;
     } catch { $("#atty").hidden = true; return; }
   }
   const chosen = sel.value;
@@ -590,8 +600,8 @@ async function load() {
   // list arrive behind it and re-render as they land.
   try {
     const [meta, reps] = await Promise.all([
-      fetch("data/meta.json").then(r => r.json()),
-      fetch("data/representatives.json").then(r => r.json()),
+      fetch(v("data/meta.json")).then(r => r.json()),
+      fetch(v("data/representatives.json")).then(r => r.json()),
     ]);
     META = meta;
     REPS = reps.map(r => ({ ...r, _n: fold(r.name), _o: fold(r.organization) }));
@@ -606,13 +616,13 @@ async function load() {
 
   // Organizations: needed for the Organizations tab and for the addresses on a
   // person's card. A person card without its address is still worth showing.
-  fetch("data/organizations.json").then(r => r.json()).then(orgs => {
+  fetch(v("data/organizations.json")).then(r => r.json()).then(orgs => {
     ORGS = orgs.map(o => ({ ...o, _n: fold(o.name), _c: fold((o.city || "") + " " + (o.state || "")) }));
     ORG_BY_NAME = new Map(orgs.map(o => [o.name, o]));
     LOADED.orgs = true;
   }).catch(err => { LOADED.orgs = false; console.error(err); }).finally(render);
 
-  fetch("data/disciplined.json").then(r => r.json()).then(disc => {
+  fetch(v("data/disciplined.json")).then(r => r.json()).then(disc => {
     DISC = disc.practitioners.map(d => ({ ...d, _n: fold(d.name) }));
     LOADED.disc = true;
   }).catch(err => { LOADED.disc = false; console.error(err); }).finally(render);
@@ -809,7 +819,7 @@ async function loadChanges() {
   const box = $("#changes");
   box.textContent = "";
   try {
-    const history = await fetch("data/history.json").then(r => r.json());
+    const history = await fetch(v("data/history.json")).then(r => r.json());
     if (!history.length) { box.append(el("p", "stamp", t("ch_none_yet"))); return; }
     history.slice(0, 3).forEach(entry => {
       const d = el("details");
