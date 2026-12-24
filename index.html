@@ -80,6 +80,15 @@ select#lang{
   background-repeat:no-repeat;background-position:right 9px center;background-size:11px 8px;
 }
 [dir=rtl] select#lang{padding:7px 10px 7px 30px;background-position:left 9px center}
+.topbar{display:flex;align-items:center;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+#share{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;font:inherit;font-size:14px;
+  color:var(--soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;cursor:pointer}
+#share:hover{color:var(--ink);border-color:var(--soft)}
+#share svg{width:15px;height:15px;flex:none}
+#share.done{color:#1c7c4a;border-color:#1c7c4a}
+#share-url{flex-basis:100%;padding:8px 11px;font:inherit;font-size:13px;color:var(--ink);
+  background:var(--panel);border:1px solid var(--accent);border-radius:8px;direction:ltr;text-align:left}
+@media (prefers-color-scheme:dark){#share.done{color:#5fd395;border-color:#5fd395}}
 select#lang:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 header{padding:14px 0 8px}
@@ -165,6 +174,13 @@ footer p{margin:0 0 9px}
     <label class="sr" for="lang" id="lang-label">Language</label>
     <select id="lang"></select>
   </div>
+  <button type="button" id="share">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/>
+    </svg>
+    <span id="t-share">Share</span>
+  </button>
+  <input type="text" id="share-url" readonly hidden aria-labelledby="t-share">
 </div>
 
 <header>
@@ -279,6 +295,13 @@ async function setLang(code, remember = true) {
   T = dict; LANG = code;
   if (remember) { try { localStorage.setItem("lang", code); } catch {} }
 
+  // Keep ?lang= in the address bar in step with the choice, so copying the URL
+  // straight from the browser shares the right language too.
+  try {
+    const u = new URL(location.href);
+    u.searchParams.set("lang", code);
+    history.replaceState(null, "", u);
+  } catch {}
   document.documentElement.lang = code;
   document.documentElement.dir = RTL.has(code) ? "rtl" : "ltr";
   $("#lang").value = code;
@@ -296,6 +319,9 @@ async function setLang(code, remember = true) {
   $("#modegroup").children[1].textContent = t("mode_orgs");
   $("#t-h2guide").textContent = t("h2_guidance");
   $("#t-h2changes").textContent = t("h2_changes");
+  $("#t-share").textContent = t("share");
+  $("#share").setAttribute("aria-label", t("share_aria"));
+  $("#share").classList.remove("done");
   $("#t-h2atty").textContent = t("h2_attorney");
   $("#t-attylede").textContent = t("attorney_lede");
   $("#t-jurlabel").textContent = t("attorney_label");
@@ -309,27 +335,88 @@ async function setLang(code, remember = true) {
   loadChanges();
 }
 
-// The two EOIR discipline lists are published only in English, so their
-// official titles stay in English in every language rather than being
-// invented in translation.
-const DISCIPLINE = [
-  ["List of Currently Disciplined Practitioners",
-   "https://www.justice.gov/eoir/list-of-currently-disciplined-practitioners"],
-  ["List of Previously Disciplined Practitioners",
-   "https://www.justice.gov/eoir/prev-discipline-english.htm"],
-];
+// EOIR publishes these two lists in English and Spanish, and in no other
+// language. Spanish speakers get the Spanish pages; everyone else gets the
+// English ones, under their real English titles rather than a title invented
+// in translation that would not match the page they land on.
+const DISCIPLINE = {
+  en: [
+    ["List of Currently Disciplined Practitioners",
+     "https://www.justice.gov/eoir/list-of-currently-disciplined-practitioners"],
+    ["List of Previously Disciplined Practitioners",
+     "https://www.justice.gov/eoir/list-of-previously-disciplined-practitioners"],
+  ],
+  es: [
+    ["Lista de Abogados Disciplinados Actualmente",
+     "https://www.justice.gov/eoir/lista-de-abogados-disciplinados-actualmente"],
+    ["Lista de Abogados Disciplinados Anteriormente",
+     "https://www.justice.gov/eoir/lista-de-abogados-disciplinados-anteriormente"],
+  ],
+};
 
 function renderDiscipline() {
   const p = $("#t-disc");
   p.textContent = t("attorney_discipline") + " ";
-  DISCIPLINE.forEach(([label, href], i) => {
+  const lists = DISCIPLINE[LANG] || DISCIPLINE.en;
+  lists.forEach(([label, href], i) => {
     if (i) p.append(" · ");
     const a = el("a", null, label);
     a.href = href;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
+    // The linked page is in English for everyone but Spanish speakers; say so
+    // rather than letting someone click into a language they cannot read.
+    a.lang = DISCIPLINE[LANG] ? LANG : "en";
     p.append(a);
   });
+  if (!DISCIPLINE[LANG]) p.append(" " + t("discipline_english_only"));
+}
+
+// Someone who found this page in Vietnamese will want to send it to a friend
+// in Vietnamese, not in English. The ?lang= parameter makes that possible, so
+// the share button hands over a link that already carries the language rather
+// than trusting the recipient's browser to guess right.
+function shareUrl() {
+  const u = new URL(location.href);
+  u.hash = "";
+  u.searchParams.set("lang", LANG);
+  return u.toString();
+}
+
+async function doShare() {
+  const url = shareUrl();
+  const btn = $("#share");
+  // navigator.share is the native sheet on phones, which is where most of
+  // this sharing happens. It needs https, so it is absent on localhost.
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: t("title"), url });
+      return;
+    } catch (e) {
+      if (e && e.name === "AbortError") return;   // user dismissed the sheet
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+  } catch {
+    // Clipboard blocked (no permission, or the page is not focused). Show the
+    // link in a field, selected and ready to copy by hand, rather than failing
+    // silently or opening a modal prompt that some browsers refuse outright.
+    const field = $("#share-url");
+    field.value = url;
+    field.hidden = false;
+    field.focus();
+    field.select();
+    return;
+  }
+  $("#share-url").hidden = true;
+  $("#t-share").textContent = t("share_copied");
+  btn.classList.add("done");
+  clearTimeout(doShare.t);
+  doShare.t = setTimeout(() => {
+    $("#t-share").textContent = t("share");
+    btn.classList.remove("done");
+  }, 2500);
 }
 
 let JUR = null;
@@ -640,6 +727,7 @@ LANGS.forEach(([code, label]) => {
 sel.addEventListener("change", () => setLang(sel.value));
 $("#q").addEventListener("input", render);
 $("#jur").addEventListener("change", showJurisdiction);
+$("#share").addEventListener("click", doShare);
 document.querySelectorAll(".modes button").forEach(b => {
   b.addEventListener("click", () => {
     MODE = b.dataset.mode;
