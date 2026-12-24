@@ -76,19 +76,51 @@ parses both into `data/disciplined.json` (1,360 records as of 2026-12-24) and
 the site searches them alongside the roster, showing a warning above any
 roster results.
 
-This matters because the two sets barely intersect. Cross-matching all 2,629
-accredited representatives against all 1,360 discipline records found **no
-overlap**: zero exact name matches, and the two loose first-plus-last matches
-are plainly different people (different middle names, different states). That
-is what you would expect — EOIR terminates accreditation when it disciplines
-someone, so they leave the roster.
+### The two sets do not intersect
 
-The consequence is the point. Almost everyone on the discipline lists is an
-attorney who was never on the roster, so before this, searching a disbarred
+Cross-matching all 2,629 accredited representatives against all 1,360
+discipline records finds **no overlap**: zero exact name matches. The three
+loosest surname-plus-first-name candidates are plainly different people —
+`Jose E. Mantal Garcia` (Maryland) against `Rosas-Garcia, Jose Cruz`, for
+instance, which are not even the same surname.
+
+**Why, and why the obvious explanation is wrong.** The tempting answer is that
+discipline terminates accreditation, so the disciplined leave the roster. That
+does not survive contact with the data: 216 records are on the *previously*
+disciplined list and 228 are marked reinstated. If the roster were simply
+shedding disciplined people, some of those reinstatements should have come
+back by now. None did.
+
+The real reason is that these are two different populations. The discipline
+lists are overwhelmingly attorneys — EOIR's own Spanish titles call them
+*Lista de Abogados*, "list of lawyers" — and most listings arrive by
+reciprocal discipline after a state bar acts, which can only happen to someone
+holding a state law licence. Accredited representatives are non-lawyers at
+recognized nonprofits. Reinstatement puts an attorney back to practising law;
+it does not place them on a roster they were never eligible for. An accredited
+representative who was disciplined would need their organization to apply for
+accreditation again.
+
+Before trusting a zero, confirm the matcher is not simply broken. The check
+takes a roster name, flips it into the format the discipline list uses
+(`Abasto Revilla, Claudia Mabel` → `Claudia Mabel Abasto Revilla`) and
+confirms both normalize to the same key. They do.
+
+**The consequence is the point.** Almost everyone on the discipline lists is
+an attorney who was never on the roster, so before this, searching a disbarred
 lawyer's name returned "no one by that name is on the roster" — the same
-neutral answer as a name nobody has ever heard of. Now it returns a warning.
+neutral, faintly reassuring answer as a name nobody has ever heard of. Now it
+returns a warning.
 
-Matching is by name only, and the warning says so.
+Matching is by name, with prefixes of three characters or more, so `Lam`
+surfaces `Lambert`. Each hit shows the full name and state and says to confirm
+identity against the official list: a false alarm the reader can dismiss beats
+a missed warning.
+
+The daily workflow refreshes this list with `continue-on-error`, so an EOIR
+outage cannot block the roster. Because that also means a failed fetch leaves
+stale data behind a green run, the job summary prints the list's size and
+fetch date and flags it once it is more than two days old.
 
 ## Checking a lawyer instead
 
