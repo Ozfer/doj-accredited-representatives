@@ -41,6 +41,13 @@ jobs:
         run: python scripts/check_i18n.py
 
       - name: Fetch and parse the DOJ rosters
+        # The two sources are independent: the roster comes from three PDFs,
+        # the discipline lists from two web pages. Failing hard here skipped
+        # the discipline fetch as well, which meant a blip on the roster page
+        # also froze the warnings. The retries above handle the usual blip;
+        # if it still fails, the previous roster stays committed, the sanity
+        # check below still guards the data, and the summary says it is stale.
+        continue-on-error: true
         run: python scripts/fetch_and_parse.py
 
       - name: Fetch the disciplined practitioner lists

@@ -24,6 +24,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -45,10 +46,33 @@ DATA = ROOT / "data"
 CACHE = ROOT / ".cache"
 
 
-def get(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        return r.read()
+# justice.gov sits behind a filter that intermittently answers an automated
+# request with 401 or 403 even when the same request succeeded minutes before.
+# One blip should not cost a day's update, so transient answers are retried
+# with a widening pause rather than failing the run.
+TRANSIENT = {401, 403, 408, 429, 500, 502, 503, 504}
+
+
+def get(url: str, attempts: int = 4) -> bytes:
+    last: Exception | None = None
+    for i in range(attempts):
+        if i:
+            time.sleep(5 * 2 ** (i - 1))   # 5s, 10s, 20s
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=180) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code not in TRANSIENT:
+                raise
+            print(f"  HTTP {e.code} from {url} (attempt {i + 1}/{attempts})",
+                  file=sys.stderr)
+        except urllib.error.URLError as e:
+            last = e
+            print(f"  {e.reason} from {url} (attempt {i + 1}/{attempts})",
+                  file=sys.stderr)
+    raise last  # type: ignore[misc]
 
 
 def resolve_pdf_urls() -> dict[str, str]:

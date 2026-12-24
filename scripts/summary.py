@@ -43,6 +43,23 @@ def main() -> int:
     else:
         print("- Discipline list: **missing** — the warnings on the site are disabled")
 
+    # Same reasoning as the discipline list: the roster fetch can now fail
+    # without failing the run, so its age has to be visible somewhere.
+    meta_path = DATA / "meta.json"
+    if meta_path.exists():
+        meta = json.loads(meta_path.read_text())
+        got = (meta.get("fetched_at") or "")[:10]
+        age = None
+        if got:
+            try:
+                age = (dt.date.today() - dt.date.fromisoformat(got)).days
+            except ValueError:
+                pass
+        line = f"- Roster: report dated {meta.get('report_date', '?')}, fetched {got or 'unknown'}"
+        if age is not None and age > 2:
+            line += f" — **{age} days old, the fetch may be failing**"
+        print(line)
+
     changes_path = DATA / "changes.json"
     if not changes_path.exists():
         return 0

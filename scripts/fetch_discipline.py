@@ -17,6 +17,7 @@ import html
 import json
 import re
 import sys
+import time
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -51,7 +52,30 @@ def text(fragment: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
-def fetch(url: str) -> str:
+TRANSIENT = {401, 403, 408, 429, 500, 502, 503, 504}
+
+
+def fetch(url: str, attempts: int = 4) -> str:
+    """Retry the filter's intermittent 401/403 rather than lose the day."""
+    for i in range(attempts):
+        if i:
+            time.sleep(5 * 2 ** (i - 1))
+        try:
+            return _fetch_once(url)
+        except urllib.error.HTTPError as e:
+            if e.code not in TRANSIENT or i == attempts - 1:
+                raise
+            print(f"  HTTP {e.code} from {url} (attempt {i + 1}/{attempts})",
+                  file=sys.stderr)
+        except urllib.error.URLError as e:
+            if i == attempts - 1:
+                raise
+            print(f"  {e.reason} from {url} (attempt {i + 1}/{attempts})",
+                  file=sys.stderr)
+    raise RuntimeError("unreachable")
+
+
+def _fetch_once(url: str) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read().decode("utf-8", "replace")
