@@ -2,7 +2,7 @@
 
 A searchable mirror of the Justice Department's roster of **recognized organizations and accredited representatives** — the people who are legally allowed to represent you in a US immigration matter without being a lawyer.
 
-**Live site:** https://OWNER.github.io/REPO/
+**Live site:** https://ozfer.github.io/doj-accredited-representatives/
 
 ## Why this exists
 
