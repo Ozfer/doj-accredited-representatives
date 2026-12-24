@@ -547,27 +547,43 @@ function repoUrl() {
   return m && seg ? `https://github.com/${m[1]}/${seg}` : "https://github.com";
 }
 
+// null = still coming, true = here, false = gave up. The UI has to tell these
+// apart: "no warning" and "not checked yet" look identical otherwise, and on
+// this page that difference is the whole point.
+const LOADED = { orgs: null, disc: null };
+
 async function load() {
+  // The roster is all a name search needs, and under half the bytes. Fetch it
+  // first and let people search immediately; organizations and the discipline
+  // list arrive behind it and re-render as they land.
   try {
-    const [meta, reps, orgs, disc] = await Promise.all([
+    const [meta, reps] = await Promise.all([
       fetch("data/meta.json").then(r => r.json()),
       fetch("data/representatives.json").then(r => r.json()),
-      fetch("data/organizations.json").then(r => r.json()),
-      // Not fatal if this one fails: the roster is still worth showing.
-      fetch("data/disciplined.json").then(r => r.json()).catch(() => null),
     ]);
     META = meta;
     REPS = reps.map(r => ({ ...r, _n: fold(r.name), _o: fold(r.organization) }));
-    ORGS = orgs.map(o => ({ ...o, _n: fold(o.name), _c: fold((o.city || "") + " " + (o.state || "")) }));
-    ORG_BY_NAME = new Map(orgs.map(o => [o.name, o]));
-    DISC = disc ? disc.practitioners.map(d => ({ ...d, _n: fold(d.name) })) : [];
     renderStamp();
     $("#q").focus();
     render();
   } catch (err) {
     $("#stamp").textContent = t("load_error") || "Could not load the roster data.";
     console.error(err);
+    return;
   }
+
+  // Organizations: needed for the Organizations tab and for the addresses on a
+  // person's card. A person card without its address is still worth showing.
+  fetch("data/organizations.json").then(r => r.json()).then(orgs => {
+    ORGS = orgs.map(o => ({ ...o, _n: fold(o.name), _c: fold((o.city || "") + " " + (o.state || "")) }));
+    ORG_BY_NAME = new Map(orgs.map(o => [o.name, o]));
+    LOADED.orgs = true;
+  }).catch(err => { LOADED.orgs = false; console.error(err); }).finally(render);
+
+  fetch("data/disciplined.json").then(r => r.json()).then(disc => {
+    DISC = disc.practitioners.map(d => ({ ...d, _n: fold(d.name) }));
+    LOADED.disc = true;
+  }).catch(err => { LOADED.disc = false; console.error(err); }).finally(render);
 }
 
 function search(q) {
@@ -721,10 +737,25 @@ function render() {
   // Shown whether or not the roster has a match: being accredited and being
   // disciplined are not mutually exclusive, and the warning outranks the card.
   const flagged = MODE === "people" ? searchDisciplined(q) : [];
-  if (flagged.length) $("#alert").append(disciplineCard(flagged));
+  if (flagged.length) {
+    $("#alert").append(disciplineCard(flagged));
+  } else if (MODE === "people" && LOADED.disc !== true) {
+    // Silence here would read as "clean", which is the one thing it must not
+    // mean while the list is still in flight or failed to arrive.
+    $("#alert").append(el("div", "note " + (LOADED.disc === false ? "none" : "info"),
+      t(LOADED.disc === false ? "disc_unavailable" : "disc_checking")));
+  }
 
   const hits = search(q);
   if (!hits.length) {
+    // In Organizations mode an empty list means "not loaded yet", not "no such
+    // organization" — saying the latter would be a plain lie for a second.
+    if (MODE === "orgs" && LOADED.orgs !== true) {
+      $("#status").textContent = "";
+      $("#empty").append(el("div", "note info",
+        t(LOADED.orgs === false ? "disc_unavailable" : "still_loading")));
+      return;
+    }
     $("#status").textContent = t("status_none");
     $("#empty").append(MODE === "people" ? notFoundPerson(q) : el("div", "note none", t("nf_org")));
     return;
@@ -796,7 +827,10 @@ document.querySelectorAll(".modes button").forEach(b => {
   });
 });
 
-load().then(() => setLang(pickLang(), false));
+// Translate before fetching data, not after: the dictionary is a few KB, and
+// the old order meant every reader watched the English page until the whole
+// roster had downloaded.
+setLang(pickLang(), false).then(load);
 </script>
 </body>
 </html>
