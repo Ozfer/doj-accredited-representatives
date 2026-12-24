@@ -43,19 +43,47 @@ jobs:
       - name: Record what changed
         run: python scripts/diff_roster.py
 
-      - name: Commit if the roster moved
+      - name: Commit and push
         run: |
-          if [ -z "$(git status --porcelain data CHANGELOG.md)" ]; then
-            echo "No change in the roster."
+          anything=$(git status --porcelain data CHANGELOG.md)
+          if [ -z "$anything" ]; then
+            echo "Nothing changed at all."
             exit 0
           fi
+
+          # meta.json carries a "last checked" timestamp that moves on every
+          # run, so distinguish a real roster change from a mere heartbeat and
+          # label the commit honestly.
+          substantive=$(git status --porcelain \
+            data/representatives.json data/organizations.json \
+            data/representatives.csv data/organizations.csv \
+            data/history.json CHANGELOG.md)
+
           report=$(python -c "import json;print(json.load(open('data/meta.json'))['report_date'])")
+          if [ -n "$substantive" ]; then
+            subject="Roster dated ${report}"
+            body="Automated update from the DOJ EOIR Recognition & Accreditation roster PDFs. See CHANGELOG.md for additions, removals and changes."
+          else
+            subject="Checked $(date -u +%Y-%m-%d); roster unchanged"
+            body="The DOJ roster is still dated ${report}. Only the last-checked timestamp moved."
+          fi
+
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data CHANGELOG.md
-          git commit -m "Roster dated ${report}" \
-                     -m "Automated update from the DOJ EOIR Recognition & Accreditation roster PDFs. See CHANGELOG.md for additions, removals and changes."
-          git push
+          git commit -m "$subject" -m "$body"
+
+          # Another push (a site edit, a manual run) may have landed meanwhile.
+          for attempt in 1 2 3; do
+            if git push; then
+              echo "Pushed on attempt ${attempt}."
+              exit 0
+            fi
+            echo "Push rejected; rebasing onto origin/main and retrying."
+            git pull --rebase --autostash origin main
+          done
+          echo "::error::Could not push after 3 attempts."
+          exit 1
 
       - name: Summary
         if: always()
