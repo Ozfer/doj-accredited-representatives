@@ -88,6 +88,13 @@
       ]
     }
   ],
+  "h2_attorney": "对方说自己是律师？",
+  "attorney_lede": "持照律师绝不会出现在上面的名册中——他们由各州发放执照，而非司法部。请选择对方声称执业的州，查询该州的官方记录。",
+  "attorney_label": "对方执业的州或属地",
+  "attorney_placeholder": "请选择州或属地…",
+  "attorney_open": "打开官方查询",
+  "attorney_phone": "该辖区没有公开的在线查询。请致电 {phone} 核实。",
+  "attorney_discipline": "另外，司法部还公布了一份被禁止或暂停办理移民业务的律师和代表名单。有人可能持有有效的州执照，却仍然列在其中。",
   "h2_changes": "名册的最近变动",
   "ch_none_yet": "尚未记录任何变动。",
   "ch_no_change": "无变动",

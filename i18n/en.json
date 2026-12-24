@@ -88,6 +88,13 @@
       ]
     }
   ],
+  "h2_attorney": "Were you told they are a lawyer?",
+  "attorney_lede": "Licensed attorneys are never on the roster above — they are licensed by each state, not by the Justice Department. Pick the state where they say they practice and check that state's official record.",
+  "attorney_label": "State or territory where they practice",
+  "attorney_placeholder": "Choose a state or territory…",
+  "attorney_open": "Open the official lookup",
+  "attorney_phone": "This jurisdiction has no public lookup online. Call {phone} to confirm.",
+  "attorney_discipline": "Separately, the Justice Department publishes a list of lawyers and representatives who are barred or suspended from immigration practice. Someone can hold a valid state law licence and still appear there.",
   "h2_changes": "Recent changes to the roster",
   "ch_none_yet": "No changes recorded yet.",
   "ch_no_change": "no changes",

@@ -1,0 +1,333 @@
+{
+  "_comment": "Attorney licensing lookups by jurisdiction. Every URL was fetched and confirmed to resolve on 2026-12-24. Entries with a phone and no public search have no online lookup for the public; the phone number is the official way to verify. Checked weekly by .github/workflows/check-links.yml because bar sites move paths often.",
+  "checked": "2026-12-24",
+  "jurisdictions": [
+    {
+      "code": "AL",
+      "name": "Alabama",
+      "agency": "Alabama State Bar",
+      "url": "https://members.alabar.org/Member_Portal/Member_Portal/Member-Search.aspx"
+    },
+    {
+      "code": "AK",
+      "name": "Alaska",
+      "agency": "Alaska Bar Association",
+      "url": "https://member.alaskabar.org/cv5/cgi-bin/utilities.dll/openpage?wrp=membersearch.htm"
+    },
+    {
+      "code": "AZ",
+      "name": "Arizona",
+      "agency": "State Bar of Arizona",
+      "url": "https://www.azbar.org/findalawyer"
+    },
+    {
+      "code": "AR",
+      "name": "Arkansas",
+      "agency": "Arkansas Judiciary",
+      "url": "https://arcourts.gov/directories"
+    },
+    {
+      "code": "CA",
+      "name": "California",
+      "agency": "State Bar of California",
+      "url": "https://apps.calbar.ca.gov/attorney/LicenseeSearch/QuickSearch"
+    },
+    {
+      "code": "CO",
+      "name": "Colorado",
+      "agency": "Colorado Supreme Court",
+      "url": "https://www.coloradosupremecourt.com/Search/AttSearch.asp"
+    },
+    {
+      "code": "CT",
+      "name": "Connecticut",
+      "agency": "Connecticut Judicial Branch",
+      "url": "https://www.jud.ct.gov/attorneyfirminquiry/"
+    },
+    {
+      "code": "DE",
+      "name": "Delaware",
+      "agency": "Delaware Supreme Court",
+      "url": "https://courts.delaware.gov/supreme/",
+      "phone": "(302) 739-4155"
+    },
+    {
+      "code": "DC",
+      "name": "District of Columbia",
+      "agency": "D.C. Bar",
+      "url": "https://my.dcbar.org/memberdirectory"
+    },
+    {
+      "code": "FL",
+      "name": "Florida",
+      "agency": "The Florida Bar",
+      "url": "https://www.floridabar.org/directories/find-mbr/"
+    },
+    {
+      "code": "GA",
+      "name": "Georgia",
+      "agency": "State Bar of Georgia",
+      "url": "https://www.gabar.org/membersearchresults.cfm"
+    },
+    {
+      "code": "GU",
+      "name": "Guam",
+      "agency": "Guam Bar Association",
+      "url": "https://guambar.org/system/homes/directory_listing"
+    },
+    {
+      "code": "HI",
+      "name": "Hawaii",
+      "agency": "Hawaii State Bar Association",
+      "url": "https://hsba.org/find-a-lawyer"
+    },
+    {
+      "code": "ID",
+      "name": "Idaho",
+      "agency": "Idaho State Bar",
+      "url": "https://isb.idaho.gov/licensing-mcle/attorney-roster-search/"
+    },
+    {
+      "code": "IL",
+      "name": "Illinois",
+      "agency": "Attorney Registration and Disciplinary Commission",
+      "url": "https://www.iardc.org/Lawyer/Search"
+    },
+    {
+      "code": "IN",
+      "name": "Indiana",
+      "agency": "Indiana Courts",
+      "url": "https://public.courts.in.gov/Sros/"
+    },
+    {
+      "code": "IA",
+      "name": "Iowa",
+      "agency": "Iowa Judicial Branch",
+      "url": "https://www.iacourtcommissions.org/"
+    },
+    {
+      "code": "KS",
+      "name": "Kansas",
+      "agency": "Kansas Supreme Court",
+      "url": "https://directory-kard.kscourts.gov/"
+    },
+    {
+      "code": "KY",
+      "name": "Kentucky",
+      "agency": "Kentucky Bar Association",
+      "url": "https://kybar.org/cv5/cgi-bin/utilities.dll/openpage?WRP=LawyerLocator.htm"
+    },
+    {
+      "code": "LA",
+      "name": "Louisiana",
+      "agency": "Louisiana State Bar Association",
+      "url": "https://www.lsba.org/Public/FindLegalHelp/FindAttorney.aspx"
+    },
+    {
+      "code": "ME",
+      "name": "Maine",
+      "agency": "Board of Overseers of the Bar",
+      "url": "https://apps.web.maine.gov/cgi-bin/online/maine_bar/attorney_directory.pl"
+    },
+    {
+      "code": "MD",
+      "name": "Maryland",
+      "agency": "Maryland Courts",
+      "url": "https://www.courts.state.md.us/cpf/attylist"
+    },
+    {
+      "code": "MA",
+      "name": "Massachusetts",
+      "agency": "Board of Bar Overseers",
+      "url": "https://www.massbbo.org/s/attorney-lookup"
+    },
+    {
+      "code": "MI",
+      "name": "Michigan",
+      "agency": "State Bar of Michigan",
+      "url": "https://www.michbar.org/memberdirectory/home"
+    },
+    {
+      "code": "MN",
+      "name": "Minnesota",
+      "agency": "Minnesota Judicial Branch",
+      "url": "https://mars.courts.state.mn.us/"
+    },
+    {
+      "code": "MS",
+      "name": "Mississippi",
+      "agency": "The Mississippi Bar",
+      "url": "https://www.msbar.org/lawyer-directory/"
+    },
+    {
+      "code": "MO",
+      "name": "Missouri",
+      "agency": "The Missouri Bar",
+      "url": "https://mobar.org/site/content/For-the-Public/Find-A-Lawyer.aspx"
+    },
+    {
+      "code": "MT",
+      "name": "Montana",
+      "agency": "State Bar of Montana",
+      "url": "https://www.montanabar.org/cv5/cgi-bin/utilities.dll/openpage?WRP=membersearch.htm"
+    },
+    {
+      "code": "NE",
+      "name": "Nebraska",
+      "agency": "Nebraska Supreme Court",
+      "url": "https://attorneys.nejudicial.gov/member-search"
+    },
+    {
+      "code": "NV",
+      "name": "Nevada",
+      "agency": "State Bar of Nevada",
+      "url": "https://www.nvbar.org/find-a-lawyer/"
+    },
+    {
+      "code": "NH",
+      "name": "New Hampshire",
+      "agency": "New Hampshire Bar Association",
+      "url": "https://www.nhbar.org/",
+      "phone": "(603) 224-6942"
+    },
+    {
+      "code": "NJ",
+      "name": "New Jersey",
+      "agency": "New Jersey Courts",
+      "url": "https://portal.njcourts.gov/webcsc"
+    },
+    {
+      "code": "NM",
+      "name": "New Mexico",
+      "agency": "State Bar of New Mexico",
+      "url": "https://www.sbnm.org/For-Public/Find-An-Attorney"
+    },
+    {
+      "code": "NY",
+      "name": "New York",
+      "agency": "New York State Unified Court System",
+      "url": "https://iapps.courts.state.ny.us/attorneyservices/search"
+    },
+    {
+      "code": "NC",
+      "name": "North Carolina",
+      "agency": "North Carolina State Bar",
+      "url": "https://www.ncbar.gov/for-the-public/finding-a-lawyer/"
+    },
+    {
+      "code": "ND",
+      "name": "North Dakota",
+      "agency": "North Dakota Supreme Court",
+      "url": "https://www.ndcourts.gov/lawyers"
+    },
+    {
+      "code": "OH",
+      "name": "Ohio",
+      "agency": "Supreme Court of Ohio",
+      "url": "https://www.supremecourt.ohio.gov/AttorneySearch/"
+    },
+    {
+      "code": "OK",
+      "name": "Oklahoma",
+      "agency": "Oklahoma Bar Association",
+      "url": "https://my.okbar.org/member-verification/"
+    },
+    {
+      "code": "OR",
+      "name": "Oregon",
+      "agency": "Oregon State Bar",
+      "url": "https://www.osbar.org/members/membersearch_start.asp"
+    },
+    {
+      "code": "PA",
+      "name": "Pennsylvania",
+      "agency": "Disciplinary Board of the Supreme Court of Pennsylvania",
+      "url": "https://www.padisciplinaryboard.org/for-the-public/find-attorney"
+    },
+    {
+      "code": "PR",
+      "name": "Puerto Rico",
+      "agency": "Tribunal Supremo de Puerto Rico (RUA)",
+      "url": "https://poderjudicial.pr/index.php/rua/"
+    },
+    {
+      "code": "RI",
+      "name": "Rhode Island",
+      "agency": "Rhode Island Judiciary",
+      "url": "https://www.courts.ri.gov/attorney-resources"
+    },
+    {
+      "code": "SC",
+      "name": "South Carolina",
+      "agency": "South Carolina Judicial Branch",
+      "url": "https://www.sccourts.org/attorneys/"
+    },
+    {
+      "code": "SD",
+      "name": "South Dakota",
+      "agency": "State Bar of South Dakota",
+      "url": "https://www.statebarofsouthdakota.com/",
+      "phone": "(605) 224-7554"
+    },
+    {
+      "code": "TN",
+      "name": "Tennessee",
+      "agency": "Board of Professional Responsibility",
+      "url": "https://www.tbpr.org/for-the-public/online-attorney-directory"
+    },
+    {
+      "code": "TX",
+      "name": "Texas",
+      "agency": "State Bar of Texas",
+      "url": "https://www.texasbar.com/AM/Template.cfm?Section=Find_A_Lawyer"
+    },
+    {
+      "code": "VI",
+      "name": "U.S. Virgin Islands",
+      "agency": "Virgin Islands Bar Association",
+      "url": "https://www.vibar.org/"
+    },
+    {
+      "code": "UT",
+      "name": "Utah",
+      "agency": "Utah State Bar",
+      "url": "https://services.utahbar.org/Member-Directory"
+    },
+    {
+      "code": "VT",
+      "name": "Vermont",
+      "agency": "Vermont Judiciary",
+      "url": "https://www.vermontjudiciary.org/attorneys/attorney-licensing"
+    },
+    {
+      "code": "VA",
+      "name": "Virginia",
+      "agency": "Virginia State Bar",
+      "url": "https://vsb.org/Site/Shared_Content/Directory/va-lawyer-directory.aspx"
+    },
+    {
+      "code": "WA",
+      "name": "Washington",
+      "agency": "Washington State Bar Association",
+      "url": "https://www.wsba.org/for-the-public/public-home"
+    },
+    {
+      "code": "WV",
+      "name": "West Virginia",
+      "agency": "West Virginia State Bar",
+      "url": "https://wvbar.org/directory/"
+    },
+    {
+      "code": "WI",
+      "name": "Wisconsin",
+      "agency": "State Bar of Wisconsin",
+      "url": "https://www.wisbar.org/Directories/LawyerSearch/Pages/Lawyer-Search.aspx"
+    },
+    {
+      "code": "WY",
+      "name": "Wyoming",
+      "agency": "Wyoming State Bar",
+      "url": "https://www.wyomingbar.org/for-the-public/hire-a-lawyer/lawyer-search/"
+    }
+  ]
+}

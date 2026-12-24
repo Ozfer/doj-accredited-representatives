@@ -1,0 +1,33 @@
+name: Check attorney lookup links
+
+# Bar associations move these pages without notice. A dead link is worse than
+# no link here, so this runs weekly and fails loudly rather than rotting
+# quietly. It is deliberately separate from the roster updater: a bar site
+# going down must never block publishing a fresh roster.
+on:
+  schedule:
+    - cron: "0 13 * * 1"   # Mondays, 13:00 UTC
+  push:
+    paths:
+      - "data/attorney_lookups.json"
+      - "scripts/check_links.py"
+      - ".github/workflows/check-links.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check every attorney lookup still resolves
+        # pipefail, or tee would swallow the script's failure exit code.
+        shell: bash
+        run: |
+          set -o pipefail
+          python scripts/check_links.py | tee -a "$GITHUB_STEP_SUMMARY"

@@ -88,6 +88,13 @@
       ]
     }
   ],
+  "h2_attorney": "Disseram que ele é advogado?",
+  "attorney_lede": "Advogados licenciados nunca aparecem na lista acima — quem os licencia é cada estado, não o Departamento de Justiça. Escolha o estado onde a pessoa diz atuar e consulte o registro oficial desse estado.",
+  "attorney_label": "Estado ou território onde atua",
+  "attorney_placeholder": "Escolha um estado ou território…",
+  "attorney_open": "Abrir a consulta oficial",
+  "attorney_phone": "Esta jurisdição não tem consulta pública on-line. Ligue para {phone} para confirmar.",
+  "attorney_discipline": "À parte disso, o Departamento de Justiça publica uma lista de advogados e representantes proibidos ou suspensos de atuar em imigração. Alguém pode ter licença estadual válida e ainda assim constar nela.",
   "h2_changes": "Mudanças recentes na lista",
   "ch_none_yet": "Ainda não há mudanças registradas.",
   "ch_no_change": "sem mudanças",

@@ -121,6 +121,19 @@ dd{margin:0}
    plaintext on the container alone leaves the children inheriting dir=rtl,
    which reorders Latin street numbers and phone digits on an RTL page. */
 .addr div,.card .name{unicode-bidi:plaintext}
+.atty{margin:30px 0 0;padding:18px 18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.atty h2{margin:0 0 8px;font-size:19px}
+.atty p{margin:0 0 14px;color:var(--soft);font-size:15px}
+.atty label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+.atty select{width:100%;max-width:420px;padding:11px 12px;font:inherit;font-size:16px;
+  color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+#jur-out{margin-top:14px}
+#jur-out a{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--accent);
+  color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+#jur-out a:hover{filter:brightness(1.08)}
+#jur-out .agency{display:block;font-size:14px;color:var(--soft);margin-bottom:8px}
+#jur-out .tel{font-size:15px;font-weight:600}
+.atty .disc{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
 
 .note{border-radius:12px;padding:14px 15px;margin:14px 0 0;font-size:15px}
 .note.none{background:var(--none-bg);color:var(--none);border:1px solid currentColor}
@@ -174,6 +187,15 @@ footer p{margin:0 0 9px}
 <p id="status" role="status"></p>
 <ul class="results" id="results"></ul>
 <div id="empty"></div>
+
+<section class="atty" id="atty">
+  <h2 id="t-h2atty">Were you told they are a lawyer?</h2>
+  <p id="t-attylede"></p>
+  <label for="jur" id="t-jurlabel"></label>
+  <select id="jur"></select>
+  <div id="jur-out" role="status"></div>
+  <p class="disc" id="t-disc"></p>
+</section>
 
 <h2 id="t-h2guide">What this does and does not tell you</h2>
 <div id="guidance"></div>
@@ -274,12 +296,91 @@ async function setLang(code, remember = true) {
   $("#modegroup").children[1].textContent = t("mode_orgs");
   $("#t-h2guide").textContent = t("h2_guidance");
   $("#t-h2changes").textContent = t("h2_changes");
+  $("#t-h2atty").textContent = t("h2_attorney");
+  $("#t-attylede").textContent = t("attorney_lede");
+  $("#t-jurlabel").textContent = t("attorney_label");
+  renderDiscipline();
 
   renderStamp();
+  renderJurisdictions();
   renderGuidance();
   renderFooter();
   render();
   loadChanges();
+}
+
+// The two EOIR discipline lists are published only in English, so their
+// official titles stay in English in every language rather than being
+// invented in translation.
+const DISCIPLINE = [
+  ["List of Currently Disciplined Practitioners",
+   "https://www.justice.gov/eoir/list-of-currently-disciplined-practitioners"],
+  ["List of Previously Disciplined Practitioners",
+   "https://www.justice.gov/eoir/prev-discipline-english.htm"],
+];
+
+function renderDiscipline() {
+  const p = $("#t-disc");
+  p.textContent = t("attorney_discipline") + " ";
+  DISCIPLINE.forEach(([label, href], i) => {
+    if (i) p.append(" · ");
+    const a = el("a", null, label);
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    p.append(a);
+  });
+}
+
+let JUR = null;
+
+async function renderJurisdictions() {
+  const sel = $("#jur");
+  if (!JUR) {
+    try {
+      JUR = (await (await fetch("data/attorney_lookups.json")).json()).jurisdictions;
+    } catch { $("#atty").hidden = true; return; }
+  }
+  const chosen = sel.value;
+  sel.textContent = "";
+  sel.append(el("option", null, t("attorney_placeholder")));
+  sel.firstChild.value = "";
+  JUR.forEach(j => {
+    const o = el("option", null, j.name);
+    o.value = j.code;
+    sel.append(o);
+  });
+  sel.value = chosen || "";
+  showJurisdiction();
+}
+
+function showJurisdiction() {
+  const out = $("#jur-out");
+  out.textContent = "";
+  const j = (JUR || []).find(x => x.code === $("#jur").value);
+  if (!j) return;
+  out.append(el("span", "agency", j.agency));
+  if (j.phone) {
+    // A handful of jurisdictions publish no public online lookup at all.
+    // Saying so plainly beats sending someone to a page that cannot answer.
+    // A phone number dropped straight into Arabic text gets its groups
+    // reordered — "(603) 224-6942" renders as "224-6942 (603)". <bdi> isolates
+    // it so the digits stay dialable. t() with no vars returns the raw
+    // template, which is what lets us split around the placeholder.
+    const [before, after = ""] = t("attorney_phone").split("{phone}");
+    const line = el("div", "tel");
+    const num = document.createElement("bdi");
+    num.dir = "ltr";
+    num.textContent = j.phone;
+    line.append(document.createTextNode(before), num, document.createTextNode(after));
+    out.append(line);
+    return;
+  }
+  const a = el("a", null, t("attorney_open"));
+  a.href = j.url;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  out.append(a);
 }
 
 function renderStamp() {
@@ -538,6 +639,7 @@ LANGS.forEach(([code, label]) => {
 });
 sel.addEventListener("change", () => setLang(sel.value));
 $("#q").addEventListener("input", render);
+$("#jur").addEventListener("change", showJurisdiction);
 document.querySelectorAll(".modes button").forEach(b => {
   b.addEventListener("click", () => {
     MODE = b.dataset.mode;

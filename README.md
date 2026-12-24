@@ -68,12 +68,36 @@ The rosters are PDFs with no stable contract, so a layout change could quietly r
 
 That second check is exact, because the representatives roster prints its own count on page 1. At the time of writing the parser reads **2,629 representatives and DOJ states 2,629**.
 
+## Checking a lawyer instead
+
+Licensed attorneys are **not** on this roster — they are admitted by each state,
+not by the Justice Department. Most people arriving here are actually asking
+about someone who claims to be a lawyer, so the page also carries a jurisdiction
+picker linking to the official licensing lookup for all 50 states, DC, Puerto
+Rico, Guam and the US Virgin Islands, in `data/attorney_lookups.json`.
+
+Three jurisdictions (Delaware, New Hampshire, South Dakota) publish no public
+online lookup at all; for those the page gives the official phone number rather
+than a link that cannot answer the question.
+
+Every URL was fetched and confirmed before being added, and
+`.github/workflows/check-links.yml` re-checks them weekly. This matters more
+than it sounds: when the list was first assembled, 31 of 54 plausible-looking
+URLs were already dead. A broken link here is worse than no link, because
+someone cannot tell a moved page from a lawyer who does not exist.
+
+The page also links EOIR's lists of currently and previously disciplined
+practitioners. Those cover attorneys too — someone can hold a valid state
+licence and still be barred from immigration practice.
+
 ## Known limits
 
 - **Organizations: 954 parsed, 949 stated by DOJ.** The difference is a handful of organizations that appear under slightly different names across the three PDFs. Representatives are exact.
 - **Eight organizations have no address block** in DOJ's own Organizations PDF, so no address is shown for them. That is a gap in the source, not the parse.
 - **One representative has a blank status**, where a table row split across a page break in the source.
 - The roster's own disclaimer notes that contact details are supplied by the organizations, and may be out of date.
+- **Translations are machine-assisted** and have not been reviewed by a professional translator. English is authoritative; corrections are welcome.
+- **Attorney lookups link out only.** This project does not mirror or search state bar records — each state publishes its own, under its own terms.
 
 ## Running it yourself
 

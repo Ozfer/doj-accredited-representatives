@@ -88,6 +88,13 @@
       ]
     }
   ],
+  "h2_attorney": "Èske yo di w se yon avoka?",
+  "attorney_lede": "Avoka ki gen lisans pa janm sou lis anwo a — se chak eta ki bay yo lisans, se pa Depatman Jistis la. Chwazi eta kote yo di y ap travay la epi tcheke rejis ofisyèl eta sa a.",
+  "attorney_label": "Eta oswa teritwa kote y ap travay",
+  "attorney_placeholder": "Chwazi yon eta oswa teritwa…",
+  "attorney_open": "Louvri rechèch ofisyèl la",
+  "attorney_phone": "Jiridiksyon sa a pa gen rechèch piblik sou entènèt. Rele {phone} pou konfime.",
+  "attorney_discipline": "Apa de sa, Depatman Jistis la pibliye yon lis avoka ak reprezantan yo entèdi oswa sispann nan zafè imigrasyon. Yon moun ka gen yon lisans eta ki valab epi toujou parèt la.",
   "h2_changes": "Chanjman resan nan lis la",
   "ch_none_yet": "Poko gen chanjman anrejistre.",
   "ch_no_change": "pa gen chanjman",
