@@ -143,6 +143,15 @@ dd{margin:0}
 #jur-out .agency{display:block;font-size:14px;color:var(--soft);margin-bottom:8px}
 #jur-out .tel{font-size:15px;font-weight:600}
 .atty .disc{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+.note.danger{border:1px solid #d0463a;background:rgba(208,70,58,.09);border-radius:14px;padding:16px 18px;margin:0 0 18px}
+.note.danger .dtitle{margin:0 0 6px;font-weight:700;font-size:17px;color:#b03226}
+@media (prefers-color-scheme:dark){.note.danger .dtitle{color:#ff8e80}}
+.note.danger p{margin:0 0 10px;font-size:15px}
+.dlist{list-style:none;margin:12px 0 10px;padding:0;display:grid;gap:10px}
+.dlist li{padding:10px 12px;background:var(--panel);border-radius:10px}
+.dname{display:block;font-weight:650;unicode-bidi:plaintext}
+.dmeta{display:block;font-size:13.5px;color:var(--soft);margin-top:2px}
+.note.danger>.dmeta{margin:10px 0 0}
 
 .note{border-radius:12px;padding:14px 15px;margin:14px 0 0;font-size:15px}
 .note.none{background:var(--none-bg);color:var(--none);border:1px solid currentColor}
@@ -201,6 +210,7 @@ footer p{margin:0 0 9px}
 </form>
 
 <p id="status" role="status"></p>
+<div id="alert" role="alert"></div>
 <ul class="results" id="results"></ul>
 <div id="empty"></div>
 
@@ -244,7 +254,7 @@ const LANGS = [
 ];
 const RTL = new Set(["ar"]);
 
-let REPS = [], ORGS = [], ORG_BY_NAME = new Map(), MODE = "people", META = {};
+let REPS = [], ORGS = [], DISC = [], ORG_BY_NAME = new Map(), MODE = "people", META = {};
 let T = {}, LANG = "en";
 
 const fold = s => (s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -539,15 +549,18 @@ function repoUrl() {
 
 async function load() {
   try {
-    const [meta, reps, orgs] = await Promise.all([
+    const [meta, reps, orgs, disc] = await Promise.all([
       fetch("data/meta.json").then(r => r.json()),
       fetch("data/representatives.json").then(r => r.json()),
       fetch("data/organizations.json").then(r => r.json()),
+      // Not fatal if this one fails: the roster is still worth showing.
+      fetch("data/disciplined.json").then(r => r.json()).catch(() => null),
     ]);
     META = meta;
     REPS = reps.map(r => ({ ...r, _n: fold(r.name), _o: fold(r.organization) }));
     ORGS = orgs.map(o => ({ ...o, _n: fold(o.name), _c: fold((o.city || "") + " " + (o.state || "")) }));
     ORG_BY_NAME = new Map(orgs.map(o => [o.name, o]));
+    DISC = disc ? disc.practitioners.map(d => ({ ...d, _n: fold(d.name) })) : [];
     renderStamp();
     $("#q").focus();
     render();
@@ -651,17 +664,64 @@ function notFoundPerson(q) {
   return box;
 }
 
+// EOIR bars some practitioners from immigration practice. They are nearly all
+// attorneys, so they never appear on the accreditation roster — which means
+// that without this, searching a disbarred lawyer's name returned "not found",
+// the same neutral answer as a name nobody has ever heard of.
+function searchDisciplined(q) {
+  const needle = fold(q).trim();
+  if (needle.length < 2) return [];
+  // Match whole words, or prefixes of three characters or more, so that
+  // half-typed names still warn. That does mean "Lam" surfaces "Lambert", so
+  // the card shows each full name and state and says to check it is the same
+  // person — a false alarm the reader can dismiss beats a missed warning.
+  const parts = needle.split(/\s+/);
+  return DISC.filter(d => parts.every(part =>
+    d._n.split(/\s+/).some(w => w === part || w.startsWith(part) && part.length >= 3)));
+}
+
+function disciplineCard(rows) {
+  const box = el("div", "note danger");
+  box.append(el("p", "dtitle", t("disc_hit_title", { n: fmtNum(rows.length) })));
+  box.append(el("p", null, t("disc_hit_lede")));
+
+  const ul = el("ul", "dlist");
+  rows.slice(0, 12).forEach(d => {
+    const li = el("li");
+    li.append(el("span", "dname", d.name));
+    const bits = [d.location, d.discipline].filter(Boolean).join(" · ");
+    if (bits) li.append(el("span", "dmeta", bits));
+    const extra = [];
+    if (d.effective) extra.push(t("disc_effective", { date: d.effective }));
+    if (d.reinstated && /^yes/i.test(d.reinstated))
+      extra.push(t("disc_reinstated", { date: d.reinstated.replace(/^yes\s*-?\s*/i, "") }));
+    if (d.alias_of) extra.push(t("disc_also", { name: d.alias_of }));
+    if (extra.length) li.append(el("span", "dmeta", extra.join(" · ")));
+    ul.append(li);
+  });
+  box.append(ul);
+  if (rows.length > 12) box.append(el("p", "dmeta", t("and_more", { n: rows.length - 12 })));
+  box.append(el("p", "dmeta", t("disc_hit_foot")));
+  return box;
+}
+
 function render() {
   const q = $("#q").value;
   const results = $("#results");
   results.textContent = "";
   $("#empty").textContent = "";
+  $("#alert").textContent = "";
 
   if (!q.trim()) {
     $("#status").textContent = "";
     $("#empty").append(el("div", "note info", t(MODE === "people" ? "hint_people" : "hint_orgs")));
     return;
   }
+
+  // Shown whether or not the roster has a match: being accredited and being
+  // disciplined are not mutually exclusive, and the warning outranks the card.
+  const flagged = MODE === "people" ? searchDisciplined(q) : [];
+  if (flagged.length) $("#alert").append(disciplineCard(flagged));
 
   const hits = search(q);
   if (!hits.length) {

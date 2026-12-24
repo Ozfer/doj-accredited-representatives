@@ -43,6 +43,12 @@ jobs:
       - name: Fetch and parse the DOJ rosters
         run: python scripts/fetch_and_parse.py
 
+      - name: Fetch the disciplined practitioner lists
+        # If EOIR's discipline pages are down, keep the copy already committed
+        # rather than blocking the roster or publishing an empty warning list.
+        continue-on-error: true
+        run: python scripts/fetch_discipline.py
+
       - name: Sanity-check the parse
         run: python scripts/sanity_check.py
 
@@ -63,6 +69,7 @@ jobs:
           substantive=$(git status --porcelain \
             data/representatives.json data/organizations.json \
             data/representatives.csv data/organizations.csv \
+            data/disciplined.json \
             data/history.json CHANGELOG.md)
 
           report=$(python -c "import json;print(json.load(open('data/meta.json'))['report_date'])")

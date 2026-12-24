@@ -41,6 +41,12 @@
   "nf_b2": "If they say they are an attorney, they would not be on this list — check the bar association of the state where they practice.",
   "nf_b3": "If they are neither, they may not legally charge you for immigration advice or paperwork.",
   "nf_org": "No recognized organization matches that. Try fewer words, or search by city or state.",
+  "disc_hit_title": "Warning: this name appears on the Justice Department's discipline list ({n})",
+  "disc_hit_lede": "These practitioners have been suspended, disbarred or otherwise barred from immigration practice. Check carefully whether this is the same person — names repeat.",
+  "disc_effective": "effective {date}",
+  "disc_reinstated": "later reinstated {date}",
+  "disc_also": "also listed as {name}",
+  "disc_hit_foot": "Matching is by name only. Confirm against the official EOIR lists linked below before acting on this.",
   "h2_guidance": "What this does and does not tell you",
   "guidance": [
     {

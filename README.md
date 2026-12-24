@@ -68,6 +68,28 @@ The rosters are PDFs with no stable contract, so a layout change could quietly r
 
 That second check is exact, because the representatives roster prints its own count on page 1. At the time of writing the parser reads **2,629 representatives and DOJ states 2,629**.
 
+## Disciplined practitioners
+
+EOIR separately publishes lists of practitioners suspended, disbarred or
+otherwise barred from immigration practice. `scripts/fetch_discipline.py`
+parses both into `data/disciplined.json` (1,360 records as of 2026-12-24) and
+the site searches them alongside the roster, showing a warning above any
+roster results.
+
+This matters because the two sets barely intersect. Cross-matching all 2,629
+accredited representatives against all 1,360 discipline records found **no
+overlap**: zero exact name matches, and the two loose first-plus-last matches
+are plainly different people (different middle names, different states). That
+is what you would expect — EOIR terminates accreditation when it disciplines
+someone, so they leave the roster.
+
+The consequence is the point. Almost everyone on the discipline lists is an
+attorney who was never on the roster, so before this, searching a disbarred
+lawyer's name returned "no one by that name is on the roster" — the same
+neutral answer as a name nobody has ever heard of. Now it returns a warning.
+
+Matching is by name only, and the warning says so.
+
 ## Checking a lawyer instead
 
 Licensed attorneys are **not** on this roster — they are admitted by each state,

@@ -41,6 +41,12 @@
   "nf_b2": "Si yo di yo se avoka, yo pa t ap sou lis sa a menm — tcheke nan ba avoka (state bar) eta kote y ap travay la.",
   "nf_b3": "Si se ni youn ni lòt, yo pa gen dwa legalman pran lajan nan men ou pou konsèy oswa papye imigrasyon.",
   "nf_org": "Pa gen okenn òganizasyon rekonèt ki koresponn. Eseye ak mwens mo, oswa chèche pa vil oswa eta.",
+  "disc_hit_title": "Avètisman: non sa a parèt sou lis disiplinè Depatman Jistis la ({n})",
+  "disc_hit_lede": "Moun sa yo sispann, retire lisans yo oswa entèdi yo travay nan zafè imigrasyon. Tcheke byen si se menm moun nan — non yo konn repete.",
+  "disc_effective": "an vigè depi {date}",
+  "disc_reinstated": "repran apre sa {date}",
+  "disc_also": "parèt tou kòm {name}",
+  "disc_hit_foot": "Se non sèlman nou konpare. Konfime sou lis ofisyèl EOIR anba a anvan ou aji.",
   "h2_guidance": "Sa paj sa a di ou ak sa li pa di ou",
   "guidance": [
     {
