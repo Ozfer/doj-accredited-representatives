@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 from pathlib import Path
 
@@ -21,6 +22,26 @@ def main() -> int:
           f"(DOJ states {meta['representative_count_stated_by_doj']})")
     print(f"- Organizations: {meta['organization_count']} "
           f"(DOJ states {meta['organization_count_stated_by_doj']})")
+
+    # The discipline fetch is continue-on-error, so a failing EOIR page leaves
+    # the previous file in place and the run still goes green. Say how old the
+    # file is, so "quietly stale for weeks" cannot pass for "nothing changed".
+    disc_path = DATA / "disciplined.json"
+    if disc_path.exists():
+        disc = json.loads(disc_path.read_text())
+        fetched = (disc.get("fetched_at") or "")[:10]
+        age = None
+        if fetched:
+            try:
+                age = (dt.date.today() - dt.date.fromisoformat(fetched)).days
+            except ValueError:
+                pass
+        line = f"- Discipline list: {disc.get('count', 0)} practitioners, fetched {fetched or 'unknown'}"
+        if age is not None and age > 2:
+            line += f" — **{age} days old, the fetch may be failing**"
+        print(line)
+    else:
+        print("- Discipline list: **missing** — the warnings on the site are disabled")
 
     changes_path = DATA / "changes.json"
     if not changes_path.exists():

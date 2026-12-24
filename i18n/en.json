@@ -107,7 +107,7 @@
   "attorney_placeholder": "Choose a state or territory…",
   "attorney_open": "Open the official lookup",
   "attorney_phone": "This jurisdiction has no public lookup online. Call {phone} to confirm.",
-  "attorney_discipline": "Separately, the Justice Department publishes a list of lawyers and representatives who are barred or suspended from immigration practice. Someone can hold a valid state law licence and still appear there.",
+  "attorney_discipline": "The search at the top of this page also checks the Justice Department's lists of lawyers and representatives barred or suspended from immigration practice, and warns you if a name matches. Someone can hold a valid state law licence and still be on those lists. The official lists are here:",
   "discipline_english_only": "Those two lists are published in English and Spanish only.",
   "h2_changes": "Recent changes to the roster",
   "ch_none_yet": "No changes recorded yet.",

@@ -130,6 +130,7 @@ dd{margin:0}
    plaintext on the container alone leaves the children inheriting dir=rtl,
    which reorders Latin street numbers and phone digits on an RTL page. */
 .addr div,.card .name{unicode-bidi:plaintext}
+.sub{display:block;margin-top:.45rem}
 .atty{margin:30px 0 0;padding:18px 18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
 .atty h2{margin:0 0 8px;font-size:19px}
 .atty p{margin:0 0 14px;color:var(--soft);font-size:15px}
@@ -379,7 +380,12 @@ function renderDiscipline() {
     a.lang = DISCIPLINE[LANG] ? LANG : "en";
     p.append(a);
   });
-  if (!DISCIPLINE[LANG]) p.append(" " + t("discipline_english_only"));
+  // Its own line: run on from the last link and it reads as part of the link
+  // text, which in Russian and Arabic looked like one broken sentence.
+  if (!DISCIPLINE[LANG]) {
+    const note = el("span", "sub", t("discipline_english_only"));
+    p.append(note);
+  }
 }
 
 // Someone who found this page in Vietnamese will want to send it to a friend

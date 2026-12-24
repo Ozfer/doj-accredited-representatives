@@ -107,7 +107,7 @@
   "attorney_placeholder": "Chọn tiểu bang hoặc lãnh thổ…",
   "attorney_open": "Mở trang tra cứu chính thức",
   "attorney_phone": "Nơi này không có tra cứu công khai trực tuyến. Hãy gọi {phone} để xác nhận.",
-  "attorney_discipline": "Ngoài ra, Bộ Tư pháp còn công bố danh sách những luật sư và người đại diện bị cấm hoặc bị đình chỉ hành nghề di trú. Một người có thể có giấy phép tiểu bang hợp lệ mà vẫn nằm trong danh sách đó.",
+  "attorney_discipline": "Ô tìm kiếm ở đầu trang này cũng đối chiếu các danh sách của Bộ Tư pháp về luật sư và đại diện bị cấm hoặc bị đình chỉ hành nghề di trú, và sẽ cảnh báo nếu tên trùng khớp. Một người có thể vẫn còn giấy phép hành nghề hợp lệ của tiểu bang mà vẫn có tên trong các danh sách đó. Danh sách chính thức ở đây:",
   "discipline_english_only": "Hai danh sách đó chỉ được công bố bằng tiếng Anh và tiếng Tây Ban Nha.",
   "h2_changes": "Thay đổi gần đây trong danh sách",
   "ch_none_yet": "Chưa ghi nhận thay đổi nào.",

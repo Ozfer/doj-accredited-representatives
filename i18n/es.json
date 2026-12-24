@@ -108,7 +108,7 @@
   "attorney_placeholder": "Elija un estado o territorio…",
   "attorney_open": "Abrir la consulta oficial",
   "attorney_phone": "Esta jurisdicción no tiene consulta pública en línea. Llame al {phone} para confirmar.",
-  "attorney_discipline": "Aparte, el Departamento de Justicia publica una lista de abogados y representantes excluidos o suspendidos de ejercer en materia de inmigración. Alguien puede tener una licencia estatal válida y aun así figurar ahí.",
+  "attorney_discipline": "El buscador al principio de esta página también consulta las listas del Departamento de Justicia de abogados y representantes suspendidos o inhabilitados para ejercer en materia de inmigración, y le avisa si un nombre coincide. Alguien puede tener una licencia estatal válida y aun así figurar en esas listas. Las listas oficiales están aquí:",
   "discipline_english_only": "Esas dos listas se publican solo en inglés y español.",
   "h2_changes": "Cambios recientes en la lista",
   "ch_none_yet": "Todavía no se han registrado cambios.",
