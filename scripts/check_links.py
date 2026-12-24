@@ -51,7 +51,9 @@ def main() -> int:
 
     broken, blocked = [], []
     for entry, status in results:
-        if status == 200:
+        # Any 2xx is a live page. Tennessee answers 202 to a scripted request
+        # and 200 to a browser, so checking for 200 alone cried wolf.
+        if isinstance(status, int) and 200 <= status < 300:
             continue
         if status in BOT_BLOCKED:
             blocked.append((entry, status))
