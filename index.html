@@ -37,6 +37,7 @@
   color-scheme: light;
   --bg:#f6f7f9; --card:#fff; --ink:#15181d; --soft:#5a6473; --line:#dde2ea;
   --accent:#1b4d8f; --accent-ink:#fff; --ok:#0c6b3d; --ok-bg:#e4f3ea;
+  --field:#9fb3cd;
   --warn:#8a5700; --warn-bg:#fdf1dc; --none:#8a2a2a; --none-bg:#fbe9e9;
   --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
 }
@@ -45,6 +46,7 @@
     color-scheme: dark;
     --bg:#10141a; --card:#171d26; --ink:#e8edf5; --soft:#9aa7ba; --line:#2a3340;
     --accent:#6aa3e8; --accent-ink:#0b1016; --ok:#6ddc9b; --ok-bg:#10301f;
+    --field:#44566e;
     --warn:#f0c070; --warn-bg:#33270f; --none:#f08a8a; --none-bg:#331616;
     --shadow:none;
   }
@@ -97,11 +99,21 @@ header{padding:14px 0 8px}
 .stamp b{color:var(--ink);font-weight:600}
 
 form{position:sticky;top:0;z-index:5;background:var(--bg);padding:16px 0 10px;margin-top:10px}
-.field{display:flex;gap:8px}
-input[type=search]{
-  flex:1;font:inherit;font-size:17px;padding:13px 14px;border-radius:10px;
-  border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-width:0;
+.field{display:flex;gap:8px;position:relative;align-items:center}
+/* The search box and the state dropdown were the same rounded grey box, so
+   the one you type in did not look any different from the one you pick from.
+   This one gets the magnifier, the heavier border and the raised background. */
+.field .mag{
+  position:absolute;inset-inline-start:13px;width:19px;height:19px;
+  color:var(--soft);pointer-events:none;
 }
+input[type=search]{
+  flex:1;font:inherit;font-size:17px;border-radius:10px;
+  padding-block:13px;padding-inline:40px 14px;
+  border:2px solid var(--field);background:var(--card);color:var(--ink);min-width:0;
+  box-shadow:var(--shadow);
+}
+input[type=search]::placeholder{color:var(--soft);opacity:1}
 input[type=search]:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:transparent}
 .modes{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
 .modes button{
@@ -136,7 +148,8 @@ dd{margin:0}
 .atty p{margin:0 0 14px;color:var(--soft);font-size:15px}
 .atty label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
 .atty select{width:100%;max-width:420px;padding:11px 12px;font:inherit;font-size:16px;
-  color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+  color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;
+  box-shadow:none}
 #jur-out{margin-top:14px}
 #jur-out a{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--accent);
   color:#fff;text-decoration:none;font-weight:600;font-size:15px}
@@ -202,6 +215,9 @@ footer p{margin:0 0 9px}
 <form role="search" onsubmit="return false">
   <div class="field">
     <label class="sr" for="q" id="t-searchlabel">Search by name</label>
+    <svg class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>
+    </svg>
     <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
   </div>
   <div class="modes" role="group" id="modegroup">
@@ -258,7 +274,17 @@ const RTL = new Set(["ar"]);
 let REPS = [], ORGS = [], DISC = [], ORG_BY_NAME = new Map(), MODE = "people", META = {};
 let T = {}, LANG = "en";
 
-const fold = s => (s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+// Strip the accents, then the punctuation, so the way a name is written stops
+// mattering. The roster writes "Last, First" and the discipline lists write
+// "First Last"; people type hyphens or not, apostrophes or not. Commas, dots
+// and dashes become spaces, so "Zepeda-Lopez" and "Zepeda Lopez" are one
+// thing, while apostrophes close up, so "O'Brien" and "OBrien" are too.
+const fold = s => (s || "")
+  .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase()
+  .replace(/['\u2018\u2019\u02bc`]/g, "")
+  .replace(/[^\p{L}\p{N}]+/gu, " ")
+  .trim();
 const t = (k, vars) => {
   let s = T[k];
   if (s == null) return "";
@@ -735,7 +761,9 @@ function render() {
   $("#empty").textContent = "";
   $("#alert").textContent = "";
 
-  if (!q.trim()) {
+  // fold() strips punctuation, so a query of only commas or dots has nothing
+  // to search for: treat it as an empty box rather than reporting no match.
+  if (!fold(q)) {
     $("#status").textContent = "";
     $("#empty").append(el("div", "note info", t(MODE === "people" ? "hint_people" : "hint_orgs")));
     return;
