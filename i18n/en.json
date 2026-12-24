@@ -1,0 +1,113 @@
+{
+  "title": "Is my immigration representative real? — official roster lookup",
+  "h1": "Is this person allowed to help with my immigration case?",
+  "lede": "Check a name against the US Justice Department's official list of accredited immigration representatives and the nonprofit organizations they work for. Free, no sign-in, nothing recorded.",
+  "lang_label": "Language",
+  "stamp": "{reps} accredited representatives at {orgs} recognized organizations. Roster published by the Justice Department on {report}; this site last checked {checked}.",
+  "load_error": "Could not load the roster. Please reload the page.",
+  "search_label": "Search by name",
+  "search_placeholder": "Last name, first name — or an organization",
+  "mode_group": "What to search",
+  "mode_people": "People",
+  "mode_orgs": "Organizations",
+  "hint_people": "Type a name to check it against the official roster. Searching by last name alone usually works best.",
+  "hint_orgs": "Type an organization's name, a city or a state.",
+  "status_none": "No matches.",
+  "status_count": "{n} matches.",
+  "status_truncated": "{n} matches — showing the first {max}. Narrow your search to see the rest.",
+  "card_through": "through",
+  "tag_active": "Active",
+  "tag_status_unknown": "Status not stated",
+  "tag_full": "Full — DHS and immigration court",
+  "tag_partial": "Partial — DHS only",
+  "tag_pending": "Renewal pending",
+  "tag_expired": "Expiry date has passed",
+  "tag_recognized": "Recognized",
+  "tag_reps": "{n} accredited representatives",
+  "lbl_accred_expires": "Accreditation expires",
+  "lbl_org_recognized": "Organization recognized",
+  "lbl_org_status": "Organization status",
+  "lbl_recognized": "Recognized",
+  "lbl_recognition_expires": "Recognition expires",
+  "other_offices": "and {n} other offices",
+  "and_more": "and {n} more",
+  "location_unknown": "Location not listed",
+  "nf_title": "No one matching “{q}” is on the roster.",
+  "nf_intro": "That is worth taking seriously, but it does not settle the question on its own:",
+  "nf_b1": "Try the last name alone, or a different spelling. The roster lists people as Surname, First.",
+  "nf_b2": "If they say they are an attorney, they would not be on this list — check the bar association of the state where they practice.",
+  "nf_b3": "If they are neither, they may not legally charge you for immigration advice or paperwork.",
+  "nf_org": "No recognized organization matches that. Try fewer words, or search by city or state.",
+  "h2_guidance": "What this does and does not tell you",
+  "guidance": [
+    {
+      "summary": "Being on this list is not the same as being a lawyer",
+      "paragraphs": [
+        "A DOJ-accredited representative is a non-attorney authorized to represent people in immigration matters, but only through the specific recognized nonprofit organization named beside them. They cannot take your case privately or at a different organization.",
+        "Partial accreditation (DHS only) means they may appear before USCIS and other Department of Homeland Security agencies, but not in immigration court or before the Board of Immigration Appeals. Full accreditation covers both."
+      ]
+    },
+    {
+      "summary": "A name that is not here is not automatically a fraud",
+      "paragraphs": [
+        "Licensed attorneys are not on this roster. They are authorized separately, and you verify them through the state bar where they are admitted.",
+        "Nobody else may charge you to prepare or advise on an immigration case. A notario público, immigration consultant, document preparer, travel agent or accountant has no authority in US immigration law, whatever the sign on the door says."
+      ],
+      "open": true
+    },
+    {
+      "summary": "Check that they actually filed as your representative",
+      "paragraphs": [
+        "Accreditation alone does not put someone on your case. They become your representative only when they file Form G-28 with USCIS, or Form EOIR-28 with the immigration court. Ask for a copy of the filed form."
+      ]
+    },
+    {
+      "summary": "Warning signs of immigration fraud",
+      "paragraphs": [
+        "Be careful if someone:"
+      ],
+      "list": [
+        "calls themselves a notario público, notary, consultant or specialist rather than a lawyer or accredited representative",
+        "guarantees a particular result, a visa, a green card or a work permit",
+        "asks you to sign blank or English-only forms you have not read",
+        "refuses to give you copies of everything filed in your name",
+        "tells you to lie, or files an application you never saw",
+        "keeps your original passport, birth certificate or other documents",
+        "will only take cash and will not give a receipt"
+      ]
+    },
+    {
+      "summary": "Where to report a problem",
+      "paragraphs": [
+        "To find free or low-cost nonprofit help near you, use the National Immigration Legal Services Directory at immigrationadvocates.org."
+      ],
+      "list": [
+        "EOIR fraud program: EOIR.Fraud.Program@usdoj.gov",
+        "Federal Trade Commission: reportfraud.ftc.gov",
+        "Your state's consumer protection office or attorney general"
+      ]
+    }
+  ],
+  "h2_changes": "Recent changes to the roster",
+  "ch_none_yet": "No changes recorded yet.",
+  "ch_no_change": "no changes",
+  "ch_n_removed": "{n} removed",
+  "ch_n_added": "{n} added",
+  "ch_n_changed": "{n} changed",
+  "ch_n_orgs_removed": "{n} organizations removed",
+  "ch_removed": "No longer on the roster:",
+  "ch_added": "Newly accredited:",
+  "ch_orgs_removed": "Organizations removed:",
+  "ch_full_history": "Full history in the",
+  "ch_unavailable": "Change history is not available yet.",
+  "foot_unofficial_lead": "This is an unofficial mirror.",
+  "foot_unofficial": "The authoritative source is the US Department of Justice, which publishes this roster only as PDFs. If anything here disagrees with those PDFs, the PDFs are correct. This site is not affiliated with or endorsed by the Department of Justice, and it is not legal advice.",
+  "foot_why": "This site exists because the official roster is a 218-page PDF whose own instructions are to press Ctrl+F. It re-reads the official pages automatically and records every addition, removal and change, so you can see not only who is accredited today but who stopped being accredited.",
+  "foot_sources": "Built from the official PDFs:",
+  "pdf_organizations": "recognized organizations",
+  "pdf_representatives": "accredited representatives",
+  "pdf_by_state": "listed by state",
+  "link_repo": "source code",
+  "link_changelog": "changelog",
+  "foot_translation": "This translation is machine-assisted and has not been reviewed by a professional translator. The English version governs. Corrections are welcome in the source repository."
+}

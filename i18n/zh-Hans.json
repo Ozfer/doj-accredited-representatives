@@ -1,0 +1,113 @@
+{
+  "title": "我的移民代理人是真的吗？— 官方名册查询",
+  "h1": "这个人有资格帮我办理移民案件吗？",
+  "lede": "在美国司法部的官方名册中核查姓名，查看获得认证的移民代理人及其所属的非营利机构。免费、无需登录、不记录任何信息。",
+  "lang_label": "语言",
+  "stamp": "{orgs} 家获认可机构中共有 {reps} 名获认证代理人。司法部于 {report} 发布该名册；本站最近一次核查时间为 {checked}。",
+  "load_error": "无法加载名册，请重新加载页面。",
+  "search_label": "按姓名搜索",
+  "search_placeholder": "姓，名 — 或机构名称",
+  "mode_group": "搜索范围",
+  "mode_people": "人员",
+  "mode_orgs": "机构",
+  "hint_people": "输入姓名即可在官方名册中核查。通常只输入姓氏效果最好。",
+  "hint_orgs": "输入机构名称、城市或州名。",
+  "status_none": "没有找到匹配结果。",
+  "status_count": "找到 {n} 条结果。",
+  "status_truncated": "找到 {n} 条结果 — 仅显示前 {max} 条。请缩小搜索范围以查看其余结果。",
+  "card_through": "所属机构：",
+  "tag_active": "有效",
+  "tag_status_unknown": "未注明状态",
+  "tag_full": "完全认证 — 国土安全部及移民法庭",
+  "tag_partial": "部分认证 — 仅限国土安全部",
+  "tag_pending": "续期审理中",
+  "tag_expired": "已过期",
+  "tag_recognized": "已获认可",
+  "tag_reps": "{n} 名获认证代理人",
+  "lbl_accred_expires": "认证到期日",
+  "lbl_org_recognized": "机构获认可日期",
+  "lbl_org_status": "机构状态",
+  "lbl_recognized": "获认可日期",
+  "lbl_recognition_expires": "认可到期日",
+  "other_offices": "另有 {n} 个办公地点",
+  "and_more": "另有 {n} 条",
+  "location_unknown": "未列出地址",
+  "nf_title": "名册中没有与“{q}”相符的人。",
+  "nf_intro": "这值得警惕，但仅凭这一点还不能下定论：",
+  "nf_b1": "请只用姓氏再试一次，或换一种拼写方式。名册按「姓, 名」的格式登记。",
+  "nf_b2": "如果对方自称是律师，那么本名册中本就不会有他们 — 请在其执业所在州的律师协会（state bar）查询。",
+  "nf_b3": "如果两者都不是，他们就不能合法地就移民咨询或文件收取您的费用。",
+  "nf_org": "没有相符的获认可机构。请减少关键词，或按城市、州名搜索。",
+  "h2_guidance": "本站能告诉您什么，不能告诉您什么",
+  "guidance": [
+    {
+      "summary": "列在名册上并不等于是律师",
+      "paragraphs": [
+        "司法部认证代理人不是律师，但获授权代理移民事务 — 且仅限通过其姓名旁所列的那家获认可非营利机构。他们不能私下接您的案子，也不能在其他机构代理您。",
+        "部分认证（仅限国土安全部）意味着他们可以在美国公民及移民服务局（USCIS）等国土安全部机构出面，但不能出庭移民法庭，也不能代理移民上诉委员会（BIA）案件。完全认证则两者皆可。"
+      ]
+    },
+    {
+      "summary": "名字不在这里，并不自动意味着是骗子",
+      "paragraphs": [
+        "持照律师不在本名册上。他们的执业资格另行审批，需通过其获准执业所在州的律师协会核实。",
+        "除此之外，任何人都不得就移民案件的办理或咨询向您收费。所谓「公证人」（notario público）、移民顾问、文件代办、旅行社或会计师，在美国移民法下均无任何代理资格，无论门口招牌怎么写。"
+      ],
+      "open": true
+    },
+    {
+      "summary": "确认他们确实以您的代理人身份递交了表格",
+      "paragraphs": [
+        "仅有认证资格并不等于已经接手您的案件。只有当他们向 USCIS 递交 G-28 表格，或向移民法庭递交 EOIR-28 表格时，才正式成为您的代理人。请索取已递交表格的副本。"
+      ]
+    },
+    {
+      "summary": "移民诈骗的警示信号",
+      "paragraphs": [
+        "如果对方有以下情况，请提高警惕："
+      ],
+      "list": [
+        "自称「公证人」、顾问或专家，而不是律师或获认证代理人",
+        "保证一定能拿到某个结果、签证、绿卡或工卡",
+        "要求您签署空白表格，或您未读过的纯英文表格",
+        "拒绝向您提供以您名义递交的全部文件副本",
+        "让您说谎，或在您不知情的情况下递交申请",
+        "扣留您的护照原件、出生证明或其他证件",
+        "只收现金且不开收据"
+      ]
+    },
+    {
+      "summary": "在哪里举报问题",
+      "paragraphs": [
+        "如需寻找附近免费或低收费的非营利法律援助，请使用 immigrationadvocates.org 上的 National Immigration Legal Services Directory。"
+      ],
+      "list": [
+        "EOIR 反欺诈项目：EOIR.Fraud.Program@usdoj.gov",
+        "美国联邦贸易委员会：reportfraud.ftc.gov",
+        "您所在州的消费者保护办公室或总检察长办公室"
+      ]
+    }
+  ],
+  "h2_changes": "名册的最近变动",
+  "ch_none_yet": "尚未记录任何变动。",
+  "ch_no_change": "无变动",
+  "ch_n_removed": "移除 {n} 人",
+  "ch_n_added": "新增 {n} 人",
+  "ch_n_changed": "变更 {n} 条",
+  "ch_n_orgs_removed": "移除 {n} 家机构",
+  "ch_removed": "已不在名册上：",
+  "ch_added": "新获认证：",
+  "ch_orgs_removed": "已移除的机构：",
+  "ch_full_history": "完整历史记录见",
+  "ch_unavailable": "变动记录暂不可用。",
+  "foot_unofficial_lead": "本站为非官方镜像。",
+  "foot_unofficial": "权威来源是美国司法部，该名册仅以 PDF 形式发布。若本站内容与那些 PDF 有出入，以 PDF 为准。本站与司法部无隶属关系，也未获其认可，且不构成法律意见。",
+  "foot_why": "本站之所以存在，是因为官方名册是一份 218 页的 PDF，其自带的说明就是「按 Ctrl+F 查找」。本站自动重新读取官方页面，记录每一次新增、移除和变更，让您不仅能看到今天谁有认证，也能看到谁的认证已经终止。",
+  "foot_sources": "数据来自官方 PDF：",
+  "pdf_organizations": "获认可机构",
+  "pdf_representatives": "获认证代理人",
+  "pdf_by_state": "按州列出",
+  "link_repo": "源代码",
+  "link_changelog": "变更日志",
+  "foot_translation": "本译文由机器辅助翻译，未经专业译者校对，以英文版为准。欢迎在源代码仓库提交更正。"
+}

@@ -1,0 +1,113 @@
+{
+  "title": "Èske reprezantan imigrasyon mwen an se yon vre? — rechèch nan lis ofisyèl la",
+  "h1": "Èske moun sa a gen dwa ede m ak dosye imigrasyon mwen an?",
+  "lede": "Tcheke yon non nan lis ofisyèl Depatman Jistis Etazini an pou reprezantan imigrasyon ki akredite ak òganizasyon san bi likratif kote yo travay. Gratis, san ou pa bezwen konekte, anyen pa anrejistre.",
+  "lang_label": "Lang",
+  "stamp": "{reps} reprezantan akredite nan {orgs} òganizasyon rekonèt. Depatman Jistis la pibliye lis la {report}; sit sa a tcheke l dènye fwa {checked}.",
+  "load_error": "Nou pa t kapab chaje lis la. Tanpri rechaje paj la.",
+  "search_label": "Chèche pa non",
+  "search_placeholder": "Siyati, prenon — oswa yon òganizasyon",
+  "mode_group": "Kisa pou chèche",
+  "mode_people": "Moun",
+  "mode_orgs": "Òganizasyon",
+  "hint_people": "Tape yon non pou tcheke l nan lis ofisyèl la. Chèche ak siyati a sèlman mache pi byen souvan.",
+  "hint_orgs": "Tape non yon òganizasyon, yon vil oswa yon eta.",
+  "status_none": "Pa gen rezilta.",
+  "status_count": "{n} rezilta.",
+  "status_truncated": "{n} rezilta — n ap montre {max} premye yo. Presize rechèch ou a pou wè rès la.",
+  "card_through": "atravè",
+  "tag_active": "Aktif",
+  "tag_status_unknown": "Estati pa endike",
+  "tag_full": "Konplè — DHS ak tribinal imigrasyon",
+  "tag_partial": "Pasyèl — DHS sèlman",
+  "tag_pending": "Renouvèlman ap tann",
+  "tag_expired": "Dat la gentan pase",
+  "tag_recognized": "Rekonèt",
+  "tag_reps": "{n} reprezantan akredite",
+  "lbl_accred_expires": "Akreditasyon an ekspire",
+  "lbl_org_recognized": "Òganizasyon an rekonèt depi",
+  "lbl_org_status": "Estati òganizasyon an",
+  "lbl_recognized": "Rekonèt depi",
+  "lbl_recognition_expires": "Rekonesans lan ekspire",
+  "other_offices": "ak {n} lòt biwo",
+  "and_more": "ak {n} lòt",
+  "location_unknown": "Adrès pa endike",
+  "nf_title": "Pa gen pèsonn ki rele “{q}” nan lis la.",
+  "nf_intro": "Sa merite atansyon ou, men li pa regle kesyon an pou kont li:",
+  "nf_b1": "Eseye ak siyati a sèlman, oswa yon lòt fason pou ekri l. Lis la mete moun yo kòm Siyati, Prenon.",
+  "nf_b2": "Si yo di yo se avoka, yo pa t ap sou lis sa a menm — tcheke nan ba avoka (state bar) eta kote y ap travay la.",
+  "nf_b3": "Si se ni youn ni lòt, yo pa gen dwa legalman pran lajan nan men ou pou konsèy oswa papye imigrasyon.",
+  "nf_org": "Pa gen okenn òganizasyon rekonèt ki koresponn. Eseye ak mwens mo, oswa chèche pa vil oswa eta.",
+  "h2_guidance": "Sa paj sa a di ou ak sa li pa di ou",
+  "guidance": [
+    {
+      "summary": "Si yon moun sou lis sa a, sa pa vle di li se avoka",
+      "paragraphs": [
+        "Yon reprezantan akredite pa Depatman Jistis la se pa yon avoka, men li gen otorizasyon pou reprezante moun nan zafè imigrasyon — sèlman atravè òganizasyon san bi likratif rekonèt ki make bò kote non li an. Li pa kapab pran dosye ou an an prive ni nan yon lòt òganizasyon.",
+        "Akreditasyon pasyèl (DHS sèlman) vle di li kapab parèt devan USCIS ak lòt ajans Depatman Sekirite Enteryè a, men pa devan tribinal imigrasyon ni devan Komisyon Apèl Imigrasyon an (BIA). Akreditasyon konplè kouvri tou de."
+      ]
+    },
+    {
+      "summary": "Si yon non pa la, sa pa vle di otomatikman se yon vòlè",
+      "paragraphs": [
+        "Avoka ki gen lisans pa sou lis sa a. Yo jwenn otorizasyon yon lòt jan, epi ou tcheke yo nan ba avoka eta kote yo admèt la.",
+        "Apa de de gwoup sa yo, pèsonn lòt pa gen dwa pran lajan nan men ou pou prepare oswa konseye yon dosye imigrasyon. Yon notario público, konsiltan imigrasyon, moun ki plen papye, ajan vwayaj oswa kontab pa gen okenn otorite nan lwa imigrasyon Etazini, kèlkeswa sa ki ekri sou pankat la."
+      ],
+      "open": true
+    },
+    {
+      "summary": "Verifye yo depoze papye a vreman kòm reprezantan ou",
+      "paragraphs": [
+        "Akreditasyon pou kont li pa mete yon moun sou dosye ou. Li vin reprezantan ou sèlman lè li depoze Fòm G-28 nan USCIS, oswa Fòm EOIR-28 nan tribinal imigrasyon an. Mande yon kopi fòm yo depoze a."
+      ]
+    },
+    {
+      "summary": "Siy danje nan fwod imigrasyon",
+      "paragraphs": [
+        "Fè atansyon si yon moun:"
+      ],
+      "list": [
+        "rele tèt li notario público, notè, konsiltan oswa espesyalis olye avoka oswa reprezantan akredite",
+        "garanti yon rezilta, yon viza, yon green card oswa yon pèmi travay",
+        "mande ou siyen fòm vid oswa fòm an anglè sèlman ou poko li",
+        "refize ba ou kopi tout sa yo depoze nan non ou",
+        "di ou pou bay manti, oswa depoze yon aplikasyon ou pa t janm wè",
+        "kenbe paspò orijinal ou, batistè ou oswa lòt dokiman",
+        "aksepte lajan kach sèlman epi pa bay resi"
+      ]
+    },
+    {
+      "summary": "Kote pou rapòte yon pwoblèm",
+      "paragraphs": [
+        "Pou jwenn èd legal gratis oswa bon mache nan men òganizasyon san bi likratif toupre ou, sèvi ak National Immigration Legal Services Directory nan immigrationadvocates.org."
+      ],
+      "list": [
+        "Pwogram fwod EOIR: EOIR.Fraud.Program@usdoj.gov",
+        "Komisyon Federal Komès: reportfraud.ftc.gov",
+        "Biwo pwoteksyon konsomatè oswa pwokirè jeneral eta ou a"
+      ]
+    }
+  ],
+  "h2_changes": "Chanjman resan nan lis la",
+  "ch_none_yet": "Poko gen chanjman anrejistre.",
+  "ch_no_change": "pa gen chanjman",
+  "ch_n_removed": "{n} retire",
+  "ch_n_added": "{n} ajoute",
+  "ch_n_changed": "{n} chanje",
+  "ch_n_orgs_removed": "{n} òganizasyon retire",
+  "ch_removed": "Yo pa sou lis la ankò:",
+  "ch_added": "Fèk akredite:",
+  "ch_orgs_removed": "Òganizasyon yo retire:",
+  "ch_full_history": "Tout istorik la nan",
+  "ch_unavailable": "Istorik chanjman yo poko disponib.",
+  "foot_unofficial_lead": "Sa a se yon kopi ki pa ofisyèl.",
+  "foot_unofficial": "Sous ofisyèl la se Depatman Jistis Etazini, ki pibliye lis sa a sèlman an PDF. Si gen yon bagay isit ki pa dakò ak PDF sa yo, se PDF yo ki kòrèk. Sit sa a pa gen rapò ak Depatman Jistis la e li pa apwouve pa li, epi li pa konsèy legal.",
+  "foot_why": "Sit sa a egziste paske lis ofisyèl la se yon PDF 218 paj ki enstriksyon pa l se peze Ctrl+F. Li reli paj ofisyèl yo otomatikman epi li anrejistre chak ajoute, chak retire ak chak chanjman, konsa ou ka wè non sèlman kiyès ki akredite jodi a men tou kiyès ki pèdi akreditasyon l.",
+  "foot_sources": "Bati ak PDF ofisyèl yo:",
+  "pdf_organizations": "òganizasyon rekonèt",
+  "pdf_representatives": "reprezantan akredite",
+  "pdf_by_state": "pa eta",
+  "link_repo": "kòd sous",
+  "link_changelog": "jounal chanjman",
+  "foot_translation": "Tradiksyon sa a fèt ak èd machin epi yon tradiktè pwofesyonèl poko revize l. Se vèsyon anglè a ki gen otorite. N ap resevwa koreksyon nan depo kòd sous la."
+}

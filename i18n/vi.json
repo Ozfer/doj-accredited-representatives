@@ -1,0 +1,113 @@
+{
+  "title": "Người đại diện di trú của tôi có thật không? — tra cứu danh sách chính thức",
+  "h1": "Người này có được phép giúp hồ sơ di trú của tôi không?",
+  "lede": "Kiểm tra một cái tên trong danh sách chính thức của Bộ Tư pháp Hoa Kỳ về những người đại diện di trú được công nhận và các tổ chức phi lợi nhuận nơi họ làm việc. Miễn phí, không cần đăng nhập, không lưu lại thông tin gì.",
+  "lang_label": "Ngôn ngữ",
+  "stamp": "{reps} người đại diện được công nhận tại {orgs} tổ chức được công nhận. Danh sách do Bộ Tư pháp công bố ngày {report}; trang này kiểm tra lần cuối ngày {checked}.",
+  "load_error": "Không tải được danh sách. Vui lòng tải lại trang.",
+  "search_label": "Tìm theo tên",
+  "search_placeholder": "Họ, tên — hoặc tên tổ chức",
+  "mode_group": "Tìm kiếm mục nào",
+  "mode_people": "Người",
+  "mode_orgs": "Tổ chức",
+  "hint_people": "Nhập một cái tên để đối chiếu với danh sách chính thức. Thường chỉ cần tìm bằng họ là hiệu quả nhất.",
+  "hint_orgs": "Nhập tên tổ chức, thành phố hoặc tiểu bang.",
+  "status_none": "Không có kết quả.",
+  "status_count": "{n} kết quả.",
+  "status_truncated": "{n} kết quả — đang hiển thị {max} kết quả đầu. Hãy thu hẹp tìm kiếm để xem phần còn lại.",
+  "card_through": "thông qua",
+  "tag_active": "Đang hiệu lực",
+  "tag_status_unknown": "Không ghi tình trạng",
+  "tag_full": "Đầy đủ — DHS và tòa di trú",
+  "tag_partial": "Một phần — chỉ DHS",
+  "tag_pending": "Đang chờ gia hạn",
+  "tag_expired": "Đã quá hạn",
+  "tag_recognized": "Được công nhận",
+  "tag_reps": "{n} người đại diện được công nhận",
+  "lbl_accred_expires": "Công nhận hết hạn",
+  "lbl_org_recognized": "Tổ chức được công nhận từ",
+  "lbl_org_status": "Tình trạng tổ chức",
+  "lbl_recognized": "Được công nhận từ",
+  "lbl_recognition_expires": "Công nhận hết hạn",
+  "other_offices": "và {n} văn phòng khác",
+  "and_more": "và {n} mục nữa",
+  "location_unknown": "Không ghi địa chỉ",
+  "nf_title": "Không có ai tên “{q}” trong danh sách.",
+  "nf_intro": "Đây là điều đáng lo ngại, nhưng chỉ riêng điều này chưa kết luận được:",
+  "nf_b1": "Hãy thử chỉ nhập họ, hoặc một cách viết khác. Danh sách ghi theo dạng Họ, Tên.",
+  "nf_b2": "Nếu họ nói mình là luật sư thì vốn dĩ họ không có trong danh sách này — hãy kiểm tra tại đoàn luật sư (state bar) của tiểu bang nơi họ hành nghề.",
+  "nf_b3": "Nếu không thuộc cả hai trường hợp, họ không được phép thu tiền của bạn cho việc tư vấn hay làm hồ sơ di trú.",
+  "nf_org": "Không có tổ chức được công nhận nào khớp. Hãy dùng ít từ hơn, hoặc tìm theo thành phố hay tiểu bang.",
+  "h2_guidance": "Trang này cho bạn biết gì và không cho biết gì",
+  "guidance": [
+    {
+      "summary": "Có tên trong danh sách không đồng nghĩa với là luật sư",
+      "paragraphs": [
+        "Người đại diện được Bộ Tư pháp công nhận không phải luật sư, nhưng được phép đại diện cho người khác trong các vấn đề di trú — và chỉ thông qua đúng tổ chức phi lợi nhuận được công nhận ghi bên cạnh tên họ. Họ không thể nhận hồ sơ của bạn một cách riêng tư hay tại một tổ chức khác.",
+        "Công nhận một phần (chỉ DHS) nghĩa là họ được làm việc với USCIS và các cơ quan khác thuộc Bộ An ninh Nội địa, nhưng không được ra tòa di trú hay trước Hội đồng Kháng cáo Di trú (BIA). Công nhận đầy đủ bao gồm cả hai."
+      ]
+    },
+    {
+      "summary": "Tên không có ở đây không tự động nghĩa là lừa đảo",
+      "paragraphs": [
+        "Luật sư có giấy phép không nằm trong danh sách này. Họ được cấp phép riêng, và bạn kiểm tra qua đoàn luật sư của tiểu bang nơi họ được kết nạp.",
+        "Ngoài hai nhóm trên, không ai được phép thu tiền của bạn để làm hoặc tư vấn hồ sơ di trú. Một notario público, chuyên viên tư vấn di trú, người làm giấy tờ, đại lý du lịch hay kế toán đều không có thẩm quyền gì trong luật di trú Hoa Kỳ, dù biển hiệu ghi thế nào."
+      ],
+      "open": true
+    },
+    {
+      "summary": "Hãy xác nhận họ thật sự đã nộp giấy với tư cách đại diện của bạn",
+      "paragraphs": [
+        "Chỉ được công nhận thôi thì chưa đưa họ vào hồ sơ của bạn. Họ chỉ trở thành người đại diện khi nộp Mẫu G-28 cho USCIS, hoặc Mẫu EOIR-28 cho tòa di trú. Hãy xin một bản sao của mẫu đã nộp."
+      ]
+    },
+    {
+      "summary": "Dấu hiệu cảnh báo lừa đảo di trú",
+      "paragraphs": [
+        "Hãy cẩn thận nếu ai đó:"
+      ],
+      "list": [
+        "tự xưng là notario público, công chứng viên, chuyên viên tư vấn hay chuyên gia thay vì luật sư hoặc người đại diện được công nhận",
+        "bảo đảm chắc chắn một kết quả, một visa, thẻ xanh hay giấy phép lao động",
+        "bảo bạn ký vào mẫu để trống hoặc mẫu chỉ có tiếng Anh mà bạn chưa đọc",
+        "từ chối đưa bạn bản sao của mọi giấy tờ nộp dưới tên bạn",
+        "bảo bạn nói dối, hoặc nộp đơn mà bạn chưa từng xem",
+        "giữ hộ chiếu gốc, giấy khai sinh hay giấy tờ khác của bạn",
+        "chỉ nhận tiền mặt và không đưa biên nhận"
+      ]
+    },
+    {
+      "summary": "Báo cáo sự việc ở đâu",
+      "paragraphs": [
+        "Để tìm trợ giúp pháp lý miễn phí hoặc chi phí thấp từ tổ chức phi lợi nhuận gần bạn, hãy dùng National Immigration Legal Services Directory tại immigrationadvocates.org."
+      ],
+      "list": [
+        "Chương trình chống gian lận của EOIR: EOIR.Fraud.Program@usdoj.gov",
+        "Ủy ban Thương mại Liên bang: reportfraud.ftc.gov",
+        "Văn phòng bảo vệ người tiêu dùng hoặc Tổng chưởng lý tiểu bang của bạn"
+      ]
+    }
+  ],
+  "h2_changes": "Thay đổi gần đây trong danh sách",
+  "ch_none_yet": "Chưa ghi nhận thay đổi nào.",
+  "ch_no_change": "không có thay đổi",
+  "ch_n_removed": "{n} bị loại khỏi danh sách",
+  "ch_n_added": "{n} được thêm",
+  "ch_n_changed": "{n} thay đổi",
+  "ch_n_orgs_removed": "{n} tổ chức bị loại",
+  "ch_removed": "Không còn trong danh sách:",
+  "ch_added": "Mới được công nhận:",
+  "ch_orgs_removed": "Tổ chức bị loại:",
+  "ch_full_history": "Lịch sử đầy đủ trong",
+  "ch_unavailable": "Lịch sử thay đổi chưa có sẵn.",
+  "foot_unofficial_lead": "Đây là bản sao không chính thức.",
+  "foot_unofficial": "Nguồn chính thức là Bộ Tư pháp Hoa Kỳ, nơi chỉ công bố danh sách này dưới dạng PDF. Nếu có bất kỳ điểm nào ở đây khác với các PDF đó, thì các PDF mới đúng. Trang này không trực thuộc và không được Bộ Tư pháp chứng thực, và không phải là tư vấn pháp lý.",
+  "foot_why": "Trang này tồn tại vì danh sách chính thức là một tệp PDF 218 trang mà hướng dẫn của chính nó là bấm Ctrl+F. Trang tự động đọc lại các trang chính thức và ghi lại mọi lần thêm, loại bỏ và thay đổi, để bạn thấy được không chỉ ai đang được công nhận hôm nay mà cả ai đã bị mất công nhận.",
+  "foot_sources": "Dựng từ các PDF chính thức:",
+  "pdf_organizations": "tổ chức được công nhận",
+  "pdf_representatives": "người đại diện được công nhận",
+  "pdf_by_state": "theo tiểu bang",
+  "link_repo": "mã nguồn",
+  "link_changelog": "nhật ký thay đổi",
+  "foot_translation": "Bản dịch này có sự hỗ trợ của máy và chưa được biên dịch viên chuyên nghiệp kiểm tra. Bản tiếng Anh là bản chuẩn. Hoan nghênh góp ý sửa lỗi tại kho mã nguồn."
+}

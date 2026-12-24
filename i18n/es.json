@@ -1,0 +1,114 @@
+{
+  "title": "¿Es real mi representante de inmigración? — lista oficial",
+  "h1": "¿Esta persona puede ayudarme legalmente con mi caso de inmigración?",
+  "lede": "Verifique un nombre en la lista oficial del Departamento de Justicia de EE. UU. de representantes acreditados de inmigración y las organizaciones sin fines de lucro donde trabajan. Gratis, sin registrarse, no se guarda nada.",
+  "lang_label": "Idioma",
+  "stamp": "{reps} representantes acreditados en {orgs} organizaciones reconocidas. Lista publicada por el Departamento de Justicia el {report}; este sitio la revisó por última vez el {checked}.",
+  "load_error": "No se pudo cargar la lista. Vuelva a cargar la página.",
+  "search_label": "Buscar por nombre",
+  "search_placeholder": "Apellido, nombre — o una organización",
+  "mode_group": "Qué buscar",
+  "mode_people": "Personas",
+  "mode_orgs": "Organizaciones",
+  "hint_people": "Escriba un nombre para verificarlo en la lista oficial. Buscar solo por el apellido suele funcionar mejor.",
+  "hint_orgs": "Escriba el nombre de una organización, una ciudad o un estado.",
+  "status_none": "Sin resultados.",
+  "status_count": "{n} resultados.",
+  "status_truncated": "{n} resultados — se muestran los primeros {max}. Precise su búsqueda para ver el resto.",
+  "card_through": "a través de",
+  "tag_active": "Activo",
+  "tag_status_unknown": "Estado no indicado",
+  "tag_full": "Completa — DHS y corte de inmigración",
+  "tag_partial": "Parcial — solo DHS",
+  "tag_pending": "Renovación pendiente",
+  "tag_expired": "La fecha de vencimiento ya pasó",
+  "tag_recognized": "Reconocida",
+  "tag_reps": "{n} representantes acreditados",
+  "lbl_accred_expires": "La acreditación vence",
+  "lbl_org_recognized": "Organización reconocida desde",
+  "lbl_org_status": "Estado de la organización",
+  "lbl_recognized": "Reconocida desde",
+  "lbl_recognition_expires": "El reconocimiento vence",
+  "other_offices": "y {n} oficinas más",
+  "and_more": "y {n} más",
+  "location_unknown": "Ubicación no indicada",
+  "nf_title": "No hay nadie con el nombre “{q}” en la lista.",
+  "nf_intro": "Esto es motivo de preocupación, pero por sí solo no resuelve la pregunta:",
+  "nf_b1": "Pruebe solo con el apellido, o con otra forma de escribirlo. La lista registra a las personas como Apellido, Nombre.",
+  "nf_b2": "Si dice que es abogado, no aparecería en esta lista — verifíquelo en el colegio de abogados (state bar) del estado donde ejerce.",
+  "nf_b3": "Si no es ninguna de las dos cosas, no puede cobrarle legalmente por asesoría ni por trámites de inmigración.",
+  "nf_org": "Ninguna organización reconocida coincide. Use menos palabras, o busque por ciudad o estado.",
+  "h2_guidance": "Lo que esto le dice y lo que no",
+  "guidance": [
+    {
+      "summary": "Estar en esta lista no es lo mismo que ser abogado",
+      "paragraphs": [
+        "Un representante acreditado por el Departamento de Justicia no es abogado, pero está autorizado a representar a personas en asuntos de inmigración, únicamente a través de la organización sin fines de lucro reconocida que aparece junto a su nombre. No puede llevar su caso de forma privada ni en otra organización.",
+        "La acreditación parcial (solo DHS) significa que puede presentarse ante USCIS y otras agencias del Departamento de Seguridad Nacional, pero no ante la corte de inmigración ni ante la Junta de Apelaciones de Inmigración (BIA). La acreditación completa cubre ambas."
+      ]
+    },
+    {
+      "summary": "Que un nombre no aparezca aquí no significa automáticamente que sea un fraude",
+      "paragraphs": [
+        "Los abogados con licencia no están en esta lista. Se autorizan por separado, y usted los verifica en el colegio de abogados del estado donde están admitidos.",
+        "Nadie más puede cobrarle por preparar o asesorar un caso de inmigración. Un notario público, consultor de inmigración, preparador de documentos, agente de viajes o contador no tiene ninguna autoridad en la ley de inmigración de EE. UU., diga lo que diga el letrero de la puerta.",
+        "Ojo: en muchos países de América Latina un notario público es un abogado con formación. En Estados Unidos no lo es. Esa confusión es precisamente de lo que se aprovecha este fraude."
+      ],
+      "open": true
+    },
+    {
+      "summary": "Confirme que presentaron el formulario como su representante",
+      "paragraphs": [
+        "La acreditación por sí sola no los pone en su caso. Se convierten en su representante solo cuando presentan el Formulario G-28 ante USCIS, o el Formulario EOIR-28 ante la corte de inmigración. Pida una copia del formulario presentado."
+      ]
+    },
+    {
+      "summary": "Señales de alerta de fraude migratorio",
+      "paragraphs": [
+        "Tenga cuidado si alguien:"
+      ],
+      "list": [
+        "se presenta como notario público, notary, consultor o especialista en lugar de abogado o representante acreditado",
+        "le garantiza un resultado, una visa, una green card o un permiso de trabajo",
+        "le pide firmar formularios en blanco o solo en inglés que usted no ha leído",
+        "se niega a darle copias de todo lo que presenta a su nombre",
+        "le dice que mienta, o presenta una solicitud que usted nunca vio",
+        "se queda con su pasaporte original, acta de nacimiento u otros documentos",
+        "solo acepta efectivo y no le da recibo"
+      ]
+    },
+    {
+      "summary": "Dónde denunciar un problema",
+      "paragraphs": [
+        "Para encontrar ayuda gratuita o de bajo costo de organizaciones sin fines de lucro cerca de usted, use el National Immigration Legal Services Directory en immigrationadvocates.org."
+      ],
+      "list": [
+        "Programa de fraude de EOIR: EOIR.Fraud.Program@usdoj.gov",
+        "Comisión Federal de Comercio (FTC): reportefraude.ftc.gov",
+        "La oficina de protección al consumidor o el fiscal general de su estado"
+      ]
+    }
+  ],
+  "h2_changes": "Cambios recientes en la lista",
+  "ch_none_yet": "Todavía no se han registrado cambios.",
+  "ch_no_change": "sin cambios",
+  "ch_n_removed": "{n} eliminados",
+  "ch_n_added": "{n} agregados",
+  "ch_n_changed": "{n} modificados",
+  "ch_n_orgs_removed": "{n} organizaciones eliminadas",
+  "ch_removed": "Ya no están en la lista:",
+  "ch_added": "Recién acreditados:",
+  "ch_orgs_removed": "Organizaciones eliminadas:",
+  "ch_full_history": "Historial completo en el",
+  "ch_unavailable": "El historial de cambios aún no está disponible.",
+  "foot_unofficial_lead": "Esta es una copia no oficial.",
+  "foot_unofficial": "La fuente autorizada es el Departamento de Justicia de EE. UU., que publica esta lista únicamente en PDF. Si algo aquí no coincide con esos PDF, los PDF son los correctos. Este sitio no está afiliado al Departamento de Justicia ni cuenta con su respaldo, y no constituye asesoría legal.",
+  "foot_why": "Este sitio existe porque la lista oficial es un PDF de 218 páginas cuyas propias instrucciones son presionar Ctrl+F. Vuelve a leer las páginas oficiales automáticamente y registra cada alta, baja y cambio, para que pueda ver no solo quién está acreditado hoy, sino quién dejó de estarlo.",
+  "foot_sources": "Creado a partir de los PDF oficiales:",
+  "pdf_organizations": "organizaciones reconocidas",
+  "pdf_representatives": "representantes acreditados",
+  "pdf_by_state": "por estado",
+  "link_repo": "código fuente",
+  "link_changelog": "registro de cambios",
+  "foot_translation": "Esta traducción se hizo con ayuda automática y no ha sido revisada por un traductor profesional. La versión en inglés es la que rige. Se agradecen las correcciones en el repositorio."
+}

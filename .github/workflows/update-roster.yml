@@ -1,15 +1,18 @@
 name: Update roster
 
 # The DOJ regenerates the roster PDFs every few weeks, with no announcement and
-# no feed. A weekly check catches a new report within days, costs a few minutes
-# of CI a month, and keeps the published change history honest.
+# no feed, so polling is the only option. Running daily while the project is new
+# shows how often the roster actually moves; once that is known, "0 12 * * 1"
+# (Mondays) is the cheaper steady state. A run that finds nothing changed makes
+# a one-line "roster unchanged" commit, so the check itself stays visible.
 on:
   schedule:
-    - cron: "0 12 * * 1"   # Mondays, 12:00 UTC
+    - cron: "0 12 * * *"   # every day, 12:00 UTC
   workflow_dispatch:        # and on demand
   push:
     paths:
       - "scripts/**"
+      - "i18n/**"
       - ".github/workflows/update-roster.yml"
 
 permissions:
@@ -33,6 +36,9 @@ jobs:
 
       - name: Install dependencies
         run: pip install --quiet pdfplumber==0.11.11
+
+      - name: Check the translations are complete
+        run: python scripts/check_i18n.py
 
       - name: Fetch and parse the DOJ rosters
         run: python scripts/fetch_and_parse.py

@@ -1,0 +1,113 @@
+{
+  "title": "Meu representante de imigração é real? — consulta à lista oficial",
+  "h1": "Esta pessoa pode legalmente me ajudar no meu caso de imigração?",
+  "lede": "Verifique um nome na lista oficial do Departamento de Justiça dos EUA de representantes credenciados de imigração e das organizações sem fins lucrativos onde trabalham. Gratuito, sem cadastro, nada é registrado.",
+  "lang_label": "Idioma",
+  "stamp": "{reps} representantes credenciados em {orgs} organizações reconhecidas. Lista publicada pelo Departamento de Justiça em {report}; este site verificou pela última vez em {checked}.",
+  "load_error": "Não foi possível carregar a lista. Recarregue a página.",
+  "search_label": "Pesquisar por nome",
+  "search_placeholder": "Sobrenome, nome — ou uma organização",
+  "mode_group": "O que pesquisar",
+  "mode_people": "Pessoas",
+  "mode_orgs": "Organizações",
+  "hint_people": "Digite um nome para conferir na lista oficial. Pesquisar só pelo sobrenome costuma funcionar melhor.",
+  "hint_orgs": "Digite o nome de uma organização, uma cidade ou um estado.",
+  "status_none": "Nenhum resultado.",
+  "status_count": "{n} resultados.",
+  "status_truncated": "{n} resultados — mostrando os {max} primeiros. Refine a pesquisa para ver o restante.",
+  "card_through": "por meio de",
+  "tag_active": "Ativo",
+  "tag_status_unknown": "Situação não informada",
+  "tag_full": "Completo — DHS e tribunal de imigração",
+  "tag_partial": "Parcial — somente DHS",
+  "tag_pending": "Renovação pendente",
+  "tag_expired": "A data de validade já passou",
+  "tag_recognized": "Reconhecida",
+  "tag_reps": "{n} representantes credenciados",
+  "lbl_accred_expires": "Credenciamento expira em",
+  "lbl_org_recognized": "Organização reconhecida desde",
+  "lbl_org_status": "Situação da organização",
+  "lbl_recognized": "Reconhecida desde",
+  "lbl_recognition_expires": "Reconhecimento expira em",
+  "other_offices": "e mais {n} escritórios",
+  "and_more": "e mais {n}",
+  "location_unknown": "Endereço não informado",
+  "nf_title": "Não há ninguém chamado “{q}” na lista.",
+  "nf_intro": "Isso merece atenção, mas sozinho não resolve a questão:",
+  "nf_b1": "Tente só o sobrenome, ou outra grafia. A lista registra as pessoas como Sobrenome, Nome.",
+  "nf_b2": "Se a pessoa disser que é advogada, ela não estaria nesta lista — confira na ordem dos advogados (state bar) do estado onde atua.",
+  "nf_b3": "Se não for nem uma coisa nem outra, ela não pode legalmente cobrar de você por orientação ou documentos de imigração.",
+  "nf_org": "Nenhuma organização reconhecida corresponde. Use menos palavras, ou pesquise por cidade ou estado.",
+  "h2_guidance": "O que esta página diz e o que não diz",
+  "guidance": [
+    {
+      "summary": "Estar nesta lista não é o mesmo que ser advogado",
+      "paragraphs": [
+        "Um representante credenciado pelo Departamento de Justiça não é advogado, mas tem autorização para representar pessoas em assuntos de imigração — e somente por meio da organização sem fins lucrativos reconhecida indicada ao lado do nome. Ele não pode assumir seu caso de forma particular nem em outra organização.",
+        "O credenciamento parcial (somente DHS) significa que a pessoa pode atuar perante o USCIS e outros órgãos do Departamento de Segurança Interna, mas não no tribunal de imigração nem perante o Conselho de Recursos de Imigração (BIA). O credenciamento completo abrange os dois."
+      ]
+    },
+    {
+      "summary": "Um nome que não está aqui não é automaticamente uma fraude",
+      "paragraphs": [
+        "Advogados licenciados não constam desta lista. Eles são autorizados por outra via, e você os verifica na ordem dos advogados do estado onde foram admitidos.",
+        "Fora esses dois grupos, ninguém pode cobrar de você para preparar ou orientar um caso de imigração. Um notario público, consultor de imigração, despachante, agente de viagens ou contador não tem autoridade alguma na lei de imigração dos EUA, não importa o que diga a placa."
+      ],
+      "open": true
+    },
+    {
+      "summary": "Confirme que a pessoa realmente protocolou como seu representante",
+      "paragraphs": [
+        "O credenciamento por si só não coloca ninguém no seu caso. A pessoa só se torna seu representante ao protocolar o Formulário G-28 no USCIS, ou o Formulário EOIR-28 no tribunal de imigração. Peça uma cópia do formulário protocolado."
+      ]
+    },
+    {
+      "summary": "Sinais de alerta de fraude em imigração",
+      "paragraphs": [
+        "Desconfie se alguém:"
+      ],
+      "list": [
+        "se apresenta como notario público, tabelião, consultor ou especialista em vez de advogado ou representante credenciado",
+        "garante um resultado, um visto, um green card ou uma autorização de trabalho",
+        "pede que você assine formulários em branco ou só em inglês que você não leu",
+        "se recusa a lhe dar cópias de tudo o que foi protocolado em seu nome",
+        "manda você mentir, ou protocola um pedido que você nunca viu",
+        "fica com seu passaporte original, certidão de nascimento ou outros documentos",
+        "só aceita dinheiro vivo e não dá recibo"
+      ]
+    },
+    {
+      "summary": "Onde denunciar um problema",
+      "paragraphs": [
+        "Para encontrar ajuda jurídica gratuita ou de baixo custo em organizações sem fins lucrativos perto de você, use o National Immigration Legal Services Directory em immigrationadvocates.org."
+      ],
+      "list": [
+        "Programa de fraude do EOIR: EOIR.Fraud.Program@usdoj.gov",
+        "Comissão Federal de Comércio: reportfraud.ftc.gov",
+        "O órgão de defesa do consumidor ou o procurador-geral do seu estado"
+      ]
+    }
+  ],
+  "h2_changes": "Mudanças recentes na lista",
+  "ch_none_yet": "Ainda não há mudanças registradas.",
+  "ch_no_change": "sem mudanças",
+  "ch_n_removed": "{n} removidos",
+  "ch_n_added": "{n} adicionados",
+  "ch_n_changed": "{n} alterados",
+  "ch_n_orgs_removed": "{n} organizações removidas",
+  "ch_removed": "Não estão mais na lista:",
+  "ch_added": "Recém-credenciados:",
+  "ch_orgs_removed": "Organizações removidas:",
+  "ch_full_history": "Histórico completo no",
+  "ch_unavailable": "O histórico de mudanças ainda não está disponível.",
+  "foot_unofficial_lead": "Esta é uma cópia não oficial.",
+  "foot_unofficial": "A fonte oficial é o Departamento de Justiça dos EUA, que publica esta lista apenas em PDF. Se algo aqui divergir desses PDFs, os PDFs é que estão certos. Este site não é afiliado ao Departamento de Justiça nem endossado por ele, e não constitui orientação jurídica.",
+  "foot_why": "Este site existe porque a lista oficial é um PDF de 218 páginas cuja própria instrução é apertar Ctrl+F. Ele relê as páginas oficiais automaticamente e registra cada inclusão, exclusão e alteração, para que você veja não só quem está credenciado hoje, mas quem deixou de estar.",
+  "foot_sources": "Feito a partir dos PDFs oficiais:",
+  "pdf_organizations": "organizações reconhecidas",
+  "pdf_representatives": "representantes credenciados",
+  "pdf_by_state": "por estado",
+  "link_repo": "código-fonte",
+  "link_changelog": "registro de mudanças",
+  "foot_translation": "Esta tradução foi feita com apoio automático e não foi revisada por tradutor profissional. A versão em inglês prevalece. Correções são bem-vindas no repositório."
+}

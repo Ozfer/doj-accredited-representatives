@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ozfer.github.io/doj-accredited-representatives/sitemap.xml
