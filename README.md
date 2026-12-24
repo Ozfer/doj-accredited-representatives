@@ -45,9 +45,16 @@ This repository turns those PDFs into structured data, publishes a search page, 
 
 ## How the data is kept current
 
-[`.github/workflows/update-roster.yml`](.github/workflows/update-roster.yml) runs **every Monday at 12:00 UTC**, and on demand.
+[`.github/workflows/update-roster.yml`](.github/workflows/update-roster.yml) runs **every day at 12:00 UTC**, and on demand.
 
-The DOJ regenerates these PDFs every few weeks with no announcement, no feed and no version number, so there is nothing to subscribe to — polling is the only option. Weekly catches a new report within days and costs a few minutes of CI a month. Checking daily would mostly re-download identical PDFs.
+The DOJ regenerates these PDFs every few weeks with no announcement, no feed and no version number, so there is nothing to subscribe to — polling is the only option. Most days this re-downloads identical PDFs and commits nothing: the job compares the parsed result against what is already committed and only writes when something actually changed, so an unchanged day leaves no commit behind.
+
+Daily is more often than the source changes. It is deliberate while the
+pipeline is young, because a parse that breaks on a reformatted PDF shows up
+within a day instead of sitting undetected for a week, and because the
+discipline lists — unlike the roster PDFs — can gain an entry at any time, and
+those entries are the warnings. Weekly would be defensible once this has run
+clean for a while; the cost either way is a few minutes of CI.
 
 Each run:
 
